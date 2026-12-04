@@ -131,7 +131,7 @@ function Day() {
   );
 }
 
-const CAMPUS_PHOTOS = [media.mentoring, media.robotics, media.classroom, media.yoga, media.primaryClass];
+const CAMPUS_PHOTOS = [media.handsOn, media.robotics, media.classroom, media.yoga, media.primaryClass];
 
 function Campus() {
   const { t } = useLang();
