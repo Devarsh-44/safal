@@ -189,7 +189,7 @@ export default function ContactPage() {
   const v = t.v3.ct;
   return (
     <div className="pg-contact">
-      <PageHero photo={media.boy.src} pos={media.boy.pos} color="var(--teal)" note={v.note} crumb={v.crumb} eyebrow={v.eyebrow} a={v.a} mark={v.mark} b={v.b} intro={v.intro}>
+      <PageHero photo={media.gate.src} pos={media.gate.pos} color="var(--teal)" note={v.note} crumb={v.crumb} eyebrow={v.eyebrow} a={v.a} mark={v.mark} b={v.b} intro={v.intro}>
         <a className="btn btn-apply" href="#write">{v.cta}</a>
         <a className="btn btn-line" href={`tel:${school.phone}`}>{v.call}</a>
       </PageHero>

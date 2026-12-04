@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLang } from '@/lib/i18n';
 import { Ink } from './Marks';
 
-const SLIDES = ['/images/live/safalvidhyalaya.webp', '/images/live/event-b.webp', '/images/live/event-a.webp', '/images/live/safal-boy.webp'];
+const SLIDES = ['/images/live/campus-hero.jpg', '/images/live/assembly.jpg', '/images/live/yoga.jpg', '/images/live/student-entrance.jpg'];
 const HOLD = 5000;
 
 /** Full-bleed campus carousel (from 21oaks): crossfade with a slow zoom, thumbnails with a progress bar. */

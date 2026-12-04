@@ -219,7 +219,7 @@ export default function AboutPage() {
       </PageHero>
       <Letter />
       <Values />
-      <Story />
+      {t.v3.ab.story.items.length > 0 && <Story />}
       <Team />
       <Family />
     </div>

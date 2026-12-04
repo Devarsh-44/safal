@@ -296,7 +296,7 @@ export default function CareersPage() {
   };
   return (
     <div className="pg-careers">
-      <PageHero photo={media.teacher.src} pos={media.teacher.pos} color="var(--rose)" note={v.note} crumb={v.crumb} eyebrow={v.eyebrow} a={v.a} mark={v.mark} b={v.b} intro={v.intro}>
+      <PageHero photo={media.mentoring.src} pos={media.mentoring.pos} color="var(--rose)" note={v.note} crumb={v.crumb} eyebrow={v.eyebrow} a={v.a} mark={v.mark} b={v.b} intro={v.intro}>
         <a className="btn btn-apply" href="#roles">{v.cta}</a>
         <a className="btn btn-line" href="#apply">{v.cv}</a>
       </PageHero>

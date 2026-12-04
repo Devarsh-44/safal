@@ -14,7 +14,7 @@ export const school = {
   session: '2026–27',
   campuses: [
     { id: 'gandhinagar', name: 'Gandhinagar', gu: 'ગાંધીનગર', hi: 'गांधीनगर', area: 'Sector 22', address: 'Near Post Office, Sector 22, Gandhinagar – 382022', phone: '+91 93163 93763' },
-    { id: 'ahmedabad', name: 'Ahmedabad', gu: 'અમદાવાદ', hi: 'अहमदाबाद', area: 'Ahmedabad East', address: 'Safal Vidyalaya Ahmedabad Campus, Gujarat', phone: '+91 93163 93763' },
+    { id: 'ahmedabad', name: 'Ahmedabad', gu: 'અમદાવાદ', hi: 'अहमदाबाद', area: 'Paldi', address: 'B/H Narottam Zaveri Hall, Kochrab Gam, Paldi, Ahmedabad – 380006', phone: '+91 84859 55770' },
   ],
 };
 

@@ -190,7 +190,7 @@ function Visit() {
   return (
     <section className="wrap" style={{ paddingBottom: 'clamp(56px, 7vw, 96px)' }}>
       <div className="band">
-        <img src={media.lab.src} alt="" loading="lazy" style={{ objectPosition: media.lab.pos }} />
+        <img src={media.primaryClass.src} alt="" loading="lazy" style={{ objectPosition: media.primaryClass.pos }} />
         <div className="card-g gl">
           <p className="eyebrow">{v.eyebrow}</p>
           <h2>{v.title}</h2>

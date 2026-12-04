@@ -1,78 +1,47 @@
-# Safal Vidyalaya — Official Photography & Video Checklist
+# Safal Vidyalaya — Website Photography & Video Checklist
 
-> **Purpose:** This document specifies all photos, videos, and media assets required from the school administration to finalize and launch the official Safal Vidyalaya website.
-
----
-
-## 📸 Photography Guidelines for the School Media Team
-
-1. **Orientation:** Take all building, classroom, and campus photos in **Landscape mode (horizontal, 16:9 ratio)**.
-2. **Resolution:** Minimum **1920 × 1080 px** (High-Resolution JPEG or RAW preferred).
-3. **Lighting & Clarity:** Shoot during morning or bright daytime hours with natural sunlight. Avoid blurry phone zooms or dim indoor lighting.
-4. **Subjects:** Students must be in neat, clean school uniforms, actively engaged (reading, experimenting, smiling, or working on projects) rather than staring stiffly at the camera.
+> **Note for School Administration:** This simple checklist covers all the photos and videos needed to complete the official school website.
 
 ---
 
-## 🏫 1. Hero & Campus Architecture (High-Impact Banners)
-
-| # | Shot Name | Description & Composition | Where It Appears on Site |
-|---|---|---|---|
-| **1.1** | **Main Campus Facade** | Wide, clean exterior shot of the school building in Sector 22, Gandhinagar, showing the SAFAL name and front elevation. | Home page main hero carousel & social share previews |
-| **1.2** | **Morning Assembly & Grounds** | Wide shot of the entire student body and faculty gathered on the grounds in neat lines during morning prayer. | Home page hero carousel & Campus Tour Stop 2 |
-| **1.3** | **Yoga & Cultural Gathering** | Students on yoga mats in the courtyard or lawn practicing yoga in uniform. | Home page hero carousel & Life at Safal banner |
-| **1.4** | **Student Welcoming Portrait** | 1–2 smiling students with backpacks in front of the school entrance archway. | Home page hero carousel & Contact page banner |
+### 💡 Quick Tips for the Photographer
+- **Hold camera horizontally (Landscape mode)**
+- **Shoot in bright natural daylight or well-lit classrooms**
+- **Students in clean school uniforms, actively engaged (reading, experimenting, smiling)**
 
 ---
 
-## 🔬 2. Academic & Campus Facilities (16:9 Landscape)
-
-| # | Facility | Specific Visual Details | Where It Appears on Site |
-|---|---|---|---|
-| **2.1** | **Smart Classrooms** | Teacher presenting at the interactive digital board while students actively write in notebooks. | Home Campus section & Campus Tour Stop 3 |
-| **2.2** | **Robotics & AI Lab** | Students building, wiring, or coding robotics kits / laptops in small teams. | Home Campus section & Academics page |
-| **2.3** | **School Library** | Students reading books at wooden reading desks or browsing library book stacks. | Home Campus section & Campus Tour Stop 5 |
-| **2.4** | **Science Labs (Physics/Chem/Bio)** | Senior students (Std 11–12) in lab coats performing experiments with glassware and apparatus. | Facility Overview |
-| **2.5** | **Sports Ground & Athletics** | Students playing volleyball, cricket, running, or practicing sports on the field. | Campus Tour Stop 6 |
-| **2.6** | **School Bus Fleet** | School buses parked in a line outside the school gates or students boarding safely. | Facility Overview |
-| **2.7** | **Canteen / Dining Area** | Clean, hygienic dining facility with students having lunch or snacks. | Facility Overview |
+### 1. Main Campus & Grounds
+- [ ] **School Building Front View (1 photo):** Wide exterior shot showing the front gate and school building in clear daylight.
+- [ ] **Morning Assembly (1 photo):** Wide shot of students gathered in disciplined rows during morning prayer on the ground.
+- [ ] **Yoga / Sports Activity (1 photo):** Students on mats practicing yoga or stretching outdoors.
+- [ ] **Smiling Students at Entrance (1 photo):** 1–2 students in uniform with school bags smiling naturally at the gate.
 
 ---
 
-## 🎨 3. "Life at Safal" Interactive Scrapbook Polaroids
-
-*The website features an interactive scrapbook wall where parents can drag, sort, and inspect photos of school life.*
-
-- **Photo 3.1 (Sports Day):** Annual sports day sprint, relay race, or medal ceremony.
-- **Photo 3.2 (Cultural Celebration):** Students performing traditional Garba, folk dance, or Republic Day parade.
-- **Photo 3.3 (Science & Innovation Fair):** Students demonstrating a working science fair model.
-- **Photo 3.4 (Outdoor Learning / Field Trip):** Group photo from an educational museum, botanical garden, or heritage visit.
-- **Photo 3.5 (Art & Creativity):** Primary students showing paintings, clay craft, or festival decorations.
-- **Photo 3.6 (Daily Classroom Life):** A teacher bending down to guide a young student at their desk.
+### 2. Classrooms & Laboratories
+- [ ] **Smart Digital Classroom (1–2 photos):** A teacher teaching at the digital board with students raising hands or writing.
+- [ ] **Robotics & Computer Lab (1–2 photos):** Students actively working on robotics kits, wiring models, or typing on desktop computers.
+- [ ] **School Library (1 photo):** Students reading storybooks or textbooks at the library tables.
+- [ ] **Science Lab Experiment (1 photo):** Senior students (Std 11–12) in lab coats doing practicals with test tubes and beakers.
+- [ ] **School Buses (1 photo):** Yellow buses lined up neatly outside the campus or students boarding safely.
 
 ---
 
-## 👔 4. School Leadership & Faculty Portraits
-
-| # | Individual / Role | Framing & Style | Where It Appears on Site |
-|---|---|---|---|
-| **4.1** | **Principal** | High-resolution professional portrait (seated at desk or standing in front of the school library). | About page (Principal's Letter) |
-| **4.2** | **Chairperson / Board of Trustees** | Professional headshot or formal portrait. | About page (Leadership Team) |
-| **4.3** | **Academic Coordinator** | Professional headshot or classroom portrait. | About page (Leadership Team) |
-| **4.4** | **Admissions Head** | Professional headshot or admissions desk photo. | About page (Leadership Team) |
+### 3. Activities & Events (Scrapbook Wall)
+- [ ] **Sports Day (1 photo):** Running race, volleyball game, or trophy award ceremony.
+- [ ] **Cultural Program / Garba (1 photo):** Navratri celebration, annual function dance, or festival performance in costume.
+- [ ] **Art & Craft (1 photo):** Primary students showing colorful drawings, craftwork, or clay models.
+- [ ] **Science Fair / Field Trip (1 photo):** Students demonstrating a science project model or group photo from a school trip.
 
 ---
 
-## 🎬 5. Campus Video Tour
-
-- **Option A (Custom Video):** 45 to 90 seconds horizontal video (1080p or 4K) showcasing:
-  - Entrance and exterior
-  - Drone view of grounds (if available)
-  - Quick cuts of classrooms, robotics lab, library, and sports
-  - Concluding with the school crest and contact details
-- **Option B (Existing YouTube Link):** If the school already has promotional or event videos uploaded to their official YouTube channel, please share the YouTube video link(s).
+### 4. Leadership & Faculty
+- [ ] **Principal’s Portrait (1 photo):** Professional, warm portrait of the Principal (at desk or in office) for the Welcome Letter.
+- [ ] **Key Management / Coordinators (Optional, 2–3 photos):** Headshots of Trustees, Academic Coordinator, or Admissions Head.
+- [ ] **Campus Video or YouTube Links (Optional):** A 1-minute campus walkthrough video OR links to existing school videos on YouTube.
 
 ---
 
-## 📦 How to Deliver the Media
-
-Please upload all photos and videos in original, uncompressed quality to a shared **Google Drive folder** or **WeTransfer** link.
+### 📁 How to Deliver
+Please upload all original, high-resolution photos into a single **Google Drive folder** or send via **WeTransfer**.

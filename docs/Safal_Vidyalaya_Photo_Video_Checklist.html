@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safal Vidyalaya — Website Photography & Video Checklist</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --primary: #241D5C;
+      --accent: #E0453F;
+      --gold: #F7B928;
+      --text: #2D3748;
+      --muted: #718096;
+      --border: #E2E8F0;
+      --bg: #F8FAFC;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      color: var(--text);
+      background: #FFFFFF;
+      line-height: 1.5;
+      padding: 32px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .no-print-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #EEF2FF;
+      border: 1px solid #C7D2FE;
+      padding: 14px 20px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+    }
+
+    .no-print-bar p {
+      font-size: 14px;
+      color: #3730A3;
+      font-weight: 500;
+    }
+
+    .print-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.2s;
+    }
+
+    .print-btn:hover {
+      opacity: 0.9;
+    }
+
+    header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .school-title h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .school-title p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .badge {
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 1px solid #FDE68A;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .tips-box {
+      background: #F8FAFC;
+      border-left: 4px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 28px;
+    }
+
+    .tips-box h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .tips-box ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+    }
+
+    .tips-box li {
+      font-size: 13px;
+      color: #4A5568;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 14px;
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checklist-grid {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .item-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    .checkbox {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #CBD5E1;
+      border-radius: 6px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .item-content {
+      flex: 1;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1A202C;
+    }
+
+    .item-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: #FFF5F5;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    .item-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .delivery-box {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      padding: 18px;
+      border-radius: 12px;
+      margin-top: 28px;
+      text-align: center;
+    }
+
+    .delivery-box h4 {
+      font-size: 15px;
+      color: #166534;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .delivery-box p {
+      font-size: 13px;
+      color: #15803D;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        max-width: 100%;
+      }
+      .no-print-bar {
+        display: none !important;
+      }
+      .item-card {
+        break-inside: avoid;
+        border: 1px solid #CBD5E1;
+      }
+      .section-title {
+        margin-top: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print-bar">
+    <p>💡 <strong>Tip:</strong> Click the button on the right to export this as a clean, ready-to-share PDF for your client.</p>
+    <button class="print-btn" onclick="window.print()">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/><path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2H5zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1z"/></svg>
+      Save as PDF / Print
+    </button>
+  </div>
+
+  <header>
+    <div class="school-title">
+      <h1>Safal Vidyalaya Website</h1>
+      <p>Photography & Media Collection Checklist for School Administration</p>
+    </div>
+    <div class="badge">Official Checklist</div>
+  </header>
+
+  <div class="tips-box">
+    <h3>Simple Photo Guidelines (Please Share with the Photographer)</h3>
+    <ul>
+      <li>📸 <strong>Hold camera horizontally (Landscape)</strong></li>
+      <li>☀️ <strong>Shoot during bright daylight / morning</strong></li>
+      <li>👕 <strong>Students in clean school uniforms</strong></li>
+      <li>✨ <strong>Capture candid, active learning moments</strong></li>
+    </ul>
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2 class="section-title">1. Main Campus & Grounds</h2>
+  <div class="checklist-grid">
+    <div class="item-card">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-header">
+          <span class="item-title">School Building Front View</span>
+          <span class="item-count">1 photo</span>
+        </div>
+        <p class="item-desc">Wide exterior shot showing the front gate and the school name clearly in daylight.</p>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-header">
+          <span class="item-title">Morning Prayer Assembly</span>
+          <span class="item-count">1 photo</span>
+        </div>
+        <p class="item-desc">Wide photo of students gathered in disciplined rows on the ground during morning prayer.</p>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-header">
+          <span class="item-title">Yoga or Outdoor Activity</span>
+          <span class="item-count">1 photo</span>
+        </div>
+        <p class="item-desc">Students on mats practicing yoga or stretching outdoors on the grounds.</p>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-header">
+          <span class="item-title">Smiling Students at the Gate</span>
+          <span class="item-count">1 photo</span>
+        </div>
+        <p class="item-desc">1–2 students in uniform with school bags smiling naturally in front of the campus entrance.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <h2 class="section-title">2. Classrooms & Laboratories</h2>
+  <div class="checklist-grid">
+    <div class="item-card">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-header">
+          <span class="item-title">Smart Digital Classroom</span>
+          <span class="item-count">1–2 photos</span>
+        </div>
+        <p class="item-desc">A teacher teaching at the digital board with students raising hands or writing in notebooks.</p>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-header">
+          <span class="item-title">Robotics & Computer Lab</span>
+          <span class="item-count">1–2 photos</span>
+        </div>
+        <p class="item-desc">Students actively building robotics kits, wiring models, or typing on computers.</p>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-header">
+          <span class="item-title">Library & Reading Room</span>
+          <span class="item-count">1 photo</span>
+        </div>
+        <p class="item-desc">Students quietly reading storybooks or textbooks at the library tables.</p>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-header">
+          <span class="item-title">Science Lab Experiment (Senior Students)</span>
+          <span class="item-count">1 photo</span>
+        </div>
+        <p class="item-desc">Std 11–12 students in lab coats conducting practicals with beakers and test tubes.</p>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-header">
+          <span class="item-title">School Buses / Transport</span>
+          <span class="item-count">1 photo</span>
+        </div>
+        <p class="item-desc">Yellow school buses parked neatly outside the campus or students boarding safely.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <h2 class="section-title">3. Activities & Events (Scrapbook Memories)</h2>
+  <div class="checklist-grid">
+    <div class="item-card">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-header">
+          <span class="item-title">Sports Day / Games</span>
+          <span class="item-count">1 photo</span>
+        </div>
+        <p class="item-desc">Athletics race, volleyball match, or prize distribution moment.</p>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-header">
+          <span class="item-title">Cultural Program / Garba</span>
+          <span class="item-count">1 photo</span>
+        </div>
+        <p class="item-desc">Navratri celebration, annual day dance, or patriotic festival performance in costume.</p>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-header">
+          <span class="item-title">Art, Craft & Clay Work</span>
+          <span class="item-count">1 photo</span>
+        </div>
+        <p class="item-desc">Younger primary students showing colorful drawings, craftwork, or clay models.</p>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-header">
+          <span class="item-title">Field Trip or Science Fair</span>
+          <span class="item-count">1 photo</span>
+        </div>
+        <p class="item-desc">Group picture from a school excursion or students presenting science exhibition models.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <h2 class="section-title">4. School Leadership & Video</h2>
+  <div class="checklist-grid">
+    <div class="item-card">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-header">
+          <span class="item-title">Principal’s Portrait</span>
+          <span class="item-count">1 photo</span>
+        </div>
+        <p class="item-desc">Warm, high-resolution portrait of the Principal (at desk or in office) for the Welcome Letter.</p>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-header">
+          <span class="item-title">Key Management / Coordinators (Optional)</span>
+          <span class="item-count">2–3 photos</span>
+        </div>
+        <p class="item-desc">Headshots of Trustees, Academic Coordinator, and Admissions Head.</p>
+      </div>
+    </div>
+
+    <div class="item-card">
+      <div class="checkbox"></div>
+      <div class="item-content">
+        <div class="item-header">
+          <span class="item-title">Campus Video or YouTube Links (Optional)</span>
+          <span class="item-count">1 video / link</span>
+        </div>
+        <p class="item-desc">A 1-minute campus tour video OR links to existing school videos on YouTube.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="delivery-box">
+    <h4>📁 How to Send the Media</h4>
+    <p>Please place all high-resolution photos in a single <strong>Google Drive folder</strong> or send via a <strong>WeTransfer link</strong>.</p>
+  </div>
+
+</body>
+</html>

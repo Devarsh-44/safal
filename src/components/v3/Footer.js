@@ -39,11 +39,13 @@ export default function Footer() {
           </div>
           <div className="fine">
             <span>{v.rights} · {school.affiliation} · <Link className="staff" href="/admin" rel="nofollow" style={{ fontWeight: 600, color: '#fff', textDecoration: 'underline' }}>{v.staff}</Link></span>
-            <details>
-              <summary>{v.credits}</summary>
-              <p style={{ marginTop: 8 }}>{v.samples}</p>
-              <ul>{sampleCredits.map((c) => <li key={c.title}>“{c.title}”, {c.by}, {c.licence}, via Wikimedia Commons</li>)}</ul>
-            </details>
+            {sampleCredits.length > 0 && (
+              <details>
+                <summary>{v.credits}</summary>
+                <p style={{ marginTop: 8 }}>{v.samples}</p>
+                <ul>{sampleCredits.map((c) => <li key={c.title}>“{c.title}”, {c.by}, {c.licence}, via Wikimedia Commons</li>)}</ul>
+              </details>
+            )}
           </div>
         </div>
       </footer>

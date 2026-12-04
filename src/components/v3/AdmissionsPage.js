@@ -110,7 +110,7 @@ function Fees() {
   return (
     <section className="wrap" style={{ paddingBottom: 'clamp(24px, 4vw, 48px)' }}>
       <div className="band">
-        <img src="/images/live/safalvidhyalaya.webp" alt="" loading="lazy" style={{ objectPosition: '30% 50%' }} />
+        <img src="/images/live/campus-courtyard.jpg" alt="" loading="lazy" style={{ objectPosition: '50% 50%' }} />
         <div className="card-g gl">
           <p className="eyebrow">{v.eyebrow}</p>
           <h2>{v.title}</h2>
@@ -175,7 +175,7 @@ export default function AdmissionsPage() {
   const v = t.v3.adm;
   return (
     <>
-      <PageHero photo="/images/live/event-b.webp" pos="50% 45%" color="var(--sky)" note={v.note} crumb={v.crumb} eyebrow={v.eyebrow} a={v.a} mark={v.mark} intro={v.intro}>
+      <PageHero photo="/images/live/student-entrance.jpg" pos="45% 55%" color="var(--sky)" note={v.note} crumb={v.crumb} eyebrow={v.eyebrow} a={v.a} mark={v.mark} intro={v.intro}>
         <a className="btn btn-apply" href="#apply">{v.cta}</a>
         <a className="btn btn-line" href={`tel:${school.phone}`}>{v.call}</a>
       </PageHero>

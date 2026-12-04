@@ -131,7 +131,7 @@ function Day() {
   );
 }
 
-const CAMPUS_PHOTOS = [media.readingDesks, media.lab, media.classroom, media.ground, media.teacher];
+const CAMPUS_PHOTOS = [media.mentoring, media.robotics, media.classroom, media.yoga, media.primaryClass];
 
 function Campus() {
   const { t } = useLang();
@@ -177,7 +177,7 @@ function Campus() {
   );
 }
 
-const LIFE_PHOTOS = [media.yoga, media.ground, media.boy, media.campus, media.readingDesks, media.reading];
+const LIFE_PHOTOS = [media.yoga, media.assembly, media.gate, media.courtyard, media.culture, media.craft];
 
 function Life() {
   const { t } = useLang();
@@ -226,6 +226,7 @@ function Voices() {
 }
 
 export default function Home() {
+  const { t } = useLang();
   return (
     <>
       <Hero />
@@ -235,7 +236,7 @@ export default function Home() {
       <Day />
       <Campus />
       <Life />
-      <Voices />
+      {t.v3.voices.items.length > 0 && <Voices />}
       <Admissions />
     </>
   );
