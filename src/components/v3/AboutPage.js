@@ -199,6 +199,7 @@ function Family() {
               <div className="row">
                 {!c.address.includes('[') && <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Safal Vidyalaya ' + c.address)}`} target="_blank" rel="noopener noreferrer">{v.map} →</a>}
                 {!c.phone.includes('[') && <a href={`tel:${c.phone.replace(/\s/g, '')}`}>{v.call} {c.phone}</a>}
+                {c.phone2 && <a href={`tel:${c.phone2.replace(/\s/g, '')}`}>{v.call} {c.phone2}</a>}
               </div>
             </article>
           ))}

@@ -26,6 +26,7 @@ export default function Footer() {
             <div>
               <h3>{v.call}</h3>
               <a href={`tel:${school.phone}`}>{school.phoneDisplay}</a>
+              <a href={`tel:${school.phone2}`}>{school.phone2Display}</a>
               <a href={wa} target="_blank" rel="noopener noreferrer">{v.whatsapp}</a>
               <a href={`mailto:${school.email}`}>{school.email}</a>
             </div>

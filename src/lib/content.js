@@ -9,11 +9,16 @@ export const school = {
   affiliation: 'Gujarat Pradesh Vidyabharti',
   phone: process.env.NEXT_PUBLIC_SCHOOL_PHONE || '+919316393763',
   phoneDisplay: '+91 93163 93763',
+  // Second office number, the one on the school's Google Maps listing.
+  phone2: '+919106490449',
+  phone2Display: '+91 91064 90449',
   whatsapp: process.env.NEXT_PUBLIC_SCHOOL_WHATSAPP || '919316393763',
   email: 'info@safalvidhyalaya.com',
+  // The Gandhinagar campus on Google Maps (CID link), where parents' Google reviews live.
+  googleReviews: 'https://maps.google.com/?cid=15418106216857015262',
   session: '2026–27',
   campuses: [
-    { id: 'gandhinagar', name: 'Gandhinagar', gu: 'ગાંધીનગર', hi: 'गांधीनगर', area: 'Sector 22', address: 'Near Post Office, Sector 22, Gandhinagar – 382022', phone: '+91 93163 93763' },
+    { id: 'gandhinagar', name: 'Gandhinagar', gu: 'ગાંધીનગર', hi: 'गांधीनगर', area: 'Sector 22', address: 'Near Post Office, Sector 22, Gandhinagar – 382022', phone: '+91 93163 93763', phone2: '+91 91064 90449' },
     { id: 'ahmedabad', name: 'Ahmedabad', gu: 'અમદાવાદ', hi: 'अहमदाबाद', area: 'Paldi', address: 'B/H Narottam Zaveri Hall, Kochrab Gam, Paldi, Ahmedabad – 380006', phone: '+91 84859 55770' },
   ],
 };

@@ -76,7 +76,7 @@ export default function Admissions() {
                   <select id="v3-medium" value={form.medium} onChange={set('medium')}>{['English', 'Gujarati'].map((m) => <option key={m} value={m}>{t.common.mediums[m]}</option>)}</select>
                 </label>
               </div>
-              {state === 'error' && <p className="form-err" role="alert">{c.error(school.phoneDisplay)}</p>}
+              {state === 'error' && <p className="form-err" role="alert">{c.error(`${school.phoneDisplay} / ${school.phone2Display}`)}</p>}
               <button className="btn btn-apply" disabled={state === 'sending'}>{state === 'sending' ? t.common.sending : c.submit}</button>
             </form>
           )}

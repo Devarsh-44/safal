@@ -113,7 +113,7 @@ function Reach() {
   const v = t.v3.ct.reach;
   const [ref, cls] = useReveal(0.2);
   const cards = [
-    ['call', v.call, school.phoneDisplay, v.callBody, `tel:${school.phone}`, '#FDE7DA'],
+    ['call', v.call, null, v.callBody, null, '#FDE7DA'],
     ['wa', v.wa, school.phoneDisplay, v.waBody, `https://wa.me/${school.whatsapp}?text=${encodeURIComponent(v.waText)}`, '#DCF3E6'],
     ['email', v.email, school.email, v.emailBody, `mailto:${school.email}`, '#DDF2FC'],
     ['hours', v.hours, v.hoursBody, v.confirm, null, '#FFF1C9'],
@@ -126,7 +126,12 @@ function Reach() {
           const inner = (
             <>
               <span className="ic"><Icon name={icon} /></span>
-              <span className="txt"><b>{title}</b><span className="val">{value}</span><small>{body}</small></span>
+              <span className="txt"><b>{title}</b>
+                {icon === 'call' ? (
+                  // Two office numbers, each its own tap-to-call link.
+                  <span className="val"><a href={`tel:${school.phone}`}>{school.phoneDisplay}</a><br /><a href={`tel:${school.phone2}`}>{school.phone2Display}</a></span>
+                ) : <span className="val">{value}</span>}
+                <small>{body}</small></span>
               {href && <i className="arrow" aria-hidden="true">→</i>}
             </>
           );
@@ -175,6 +180,7 @@ function Find() {
               <div className="row">
                 {!c.address.includes('[') && <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Safal Vidyalaya ' + c.address)}`} target="_blank" rel="noopener noreferrer">{v.map} →</a>}
                 {!c.phone.includes('[') && <a href={`tel:${c.phone.replace(/\s/g, '')}`}>{v.call} {c.phone}</a>}
+                {c.phone2 && <a href={`tel:${c.phone2.replace(/\s/g, '')}`}>{v.call} {c.phone2}</a>}
               </div>
             </article>
           ))}

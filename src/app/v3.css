@@ -1104,3 +1104,8 @@ html:lang(gu) .v3, html:lang(hi) .v3 { line-height: 1.7; }
   .v3 .track { flex-wrap: wrap; width: auto; }
   .v3 .track .dup { display: none; }
 }
+
+/* ---------- Parents speak: link to the school's Google reviews ---------- */
+.v3 .g-source { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; font-size: 16px; color: var(--soft); }
+/* The Call card holds two plain phone links; undo the card styling that .reach-cards a would give them. */
+.v3 .reach-cards .val a, .v3 .reach-cards .val a:hover { display: inline; padding: 0; border-radius: 0; background: none; box-shadow: none; transform: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; }

@@ -111,7 +111,7 @@ export default function ApplyWizard() {
             </li>
           );
         })}
-        <li className="help"><b>{w.saved}</b>{w.savedBody} <a href={`tel:${school.phone}`}>{school.phoneDisplay}</a></li>
+        <li className="help"><b>{w.saved}</b>{w.savedBody} <a href={`tel:${school.phone}`}>{school.phoneDisplay}</a> / <a href={`tel:${school.phone2}`}>{school.phone2Display}</a></li>
       </ol>
 
       <div className="wiz-card" aria-live="polite">
@@ -233,7 +233,7 @@ export default function ApplyWizard() {
                   {w.consent}
                 </label>
                 <span className="fld"><Err k="consent" /></span>
-                {status === 'error' && <p className="form-err" role="alert">{w.error(school.phoneDisplay)}</p>}
+                {status === 'error' && <p className="form-err" role="alert">{w.error(`${school.phoneDisplay} / ${school.phone2Display}`)}</p>}
               </>
             )}
           </div>
