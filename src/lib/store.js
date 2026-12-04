@@ -147,6 +147,23 @@ export async function createJob(job) { if (!isLive) { demoJobs(); return demoIns
 export async function updateJob(id, patch) { return updateRow('jobs', id, patch); }
 export async function deleteJob(id) { return deleteRow('jobs', id); }
 
+/* ---------- Parent testimonials ---------- */
+
+export async function listTestimonials({ includeDrafts = false } = {}) {
+  if (!isLive) {
+    const rows = [...demoList('testimonials')].sort((x, y) => x.sort - y.sort);
+    return includeDrafts ? rows : rows.filter((r) => r.published);
+  }
+  let q = supabase.from('testimonials').select('*').order('sort').order('created_at');
+  if (!includeDrafts) q = q.eq('published', true);
+  const { data, error } = await q;
+  if (error) throw error;
+  return data;
+}
+export async function createTestimonial(row) { return insert('testimonials', row); }
+export async function updateTestimonial(id, patch) { return updateRow('testimonials', id, patch); }
+export async function deleteTestimonial(id) { return deleteRow('testimonials', id); }
+
 /* ---------- Admin (staff only) ---------- */
 
 export async function deleteRow(table, id) {

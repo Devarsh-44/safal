@@ -5,6 +5,7 @@ import { media } from '@/lib/media';
 import Hero from './Hero';
 import Admissions from './Admissions';
 import Sheet from './Sheet';
+import ParentsSpeak from './ParentsSpeak';
 import { Ink, Mark, useInView } from './Marks';
 
 function CountUp({ to, play }) {
@@ -200,33 +201,23 @@ function Life() {
   );
 }
 
+/** Parent testimonials from the admin panel, plus a link to the school's Google reviews. */
 function Voices() {
   const { t } = useLang();
   const v = t.v3.voices;
-  const card = ([q, who], i, dup) => (
-    <figure key={(dup ? 'd' : '') + i} className={'quote' + (dup ? ' dup' : '')} aria-hidden={dup || undefined}>
-      <blockquote>{q}</blockquote>
-      <figcaption>{who}</figcaption>
-    </figure>
-  );
-  return (
+  const Wrap = ({ children }) => (
     <Sheet note={v.note}>
       <div className="head">
         <p className="eyebrow">{v.eyebrow}</p>
         <h2 className="h2">{v.title}</h2>
       </div>
-      <div className="marquee">
-        <div className="track">
-          {v.items.map((q, i) => card(q, i, false))}
-          {v.items.map((q, i) => card(q, i, true))}
-        </div>
-      </div>
+      {children}
     </Sheet>
   );
+  return <ParentsSpeak variant="marquee" Wrap={Wrap} />;
 }
 
 export default function Home() {
-  const { t } = useLang();
   return (
     <>
       <Hero />
@@ -236,7 +227,7 @@ export default function Home() {
       <Day />
       <Campus />
       <Life />
-      {t.v3.voices.items.length > 0 && <Voices />}
+      <Voices />
       <Admissions />
     </>
   );

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Icon from '../Icons';
-import { isLive, DEMO_ADMIN, signIn, signOut, getUser, getMyRole, listTable, updateRow, listNews, createNews, updateNews, deleteNews, getFileUrl, uploadNewsImage, listJobs, createJob, updateJob, deleteJob, staffApi } from '@/lib/store';
+import { isLive, DEMO_ADMIN, signIn, signOut, getUser, getMyRole, listTable, updateRow, listNews, createNews, updateNews, deleteNews, getFileUrl, uploadNewsImage, listJobs, createJob, updateJob, deleteJob, listTestimonials, createTestimonial, updateTestimonial, deleteTestimonial, staffApi } from '@/lib/store';
 
 async function openFile(bucket, path) {
   if (!path) return;
@@ -19,7 +19,7 @@ const STATUSES = ['New', 'Called', 'Visit booked', 'Admitted', 'Closed'];
 const ROLE_LABEL = { principal: 'Principal', office: 'Office / admissions', teacher: 'Teacher' };
 const ROLE_HELP = {
   principal: 'Everything, including adding and removing staff',
-  office: 'Admissions, messages, job applications, notices and open roles',
+  office: 'Admissions, messages, job applications, notices, open roles and parent testimonials',
   teacher: 'Notices only',
 };
 const statusClass = (s) => 's-' + (s || 'New').split(' ')[0];
@@ -124,6 +124,7 @@ function Dashboard({ user, role, onOut }) {
     office && ['applications', 'Job applications', data.applications.filter((a) => a.status === 'New').length],
     ['news', 'Notice board', 0],
     office && ['jobs', 'Open roles (Careers)', 0],
+    office && ['testimonials', 'Parent testimonials', 0],
     role === 'principal' && ['staff', 'Staff accounts', 0],
   ].filter(Boolean);
 
@@ -152,6 +153,7 @@ function Dashboard({ user, role, onOut }) {
               {office && tab === 'applications' && <Applications rows={data.applications} reload={load} />}
               {tab === 'news' && <NewsAdmin />}
               {office && tab === 'jobs' && <JobsAdmin />}
+              {office && tab === 'testimonials' && <TestimonialsAdmin />}
               {role === 'principal' && tab === 'staff' && <StaffAdmin currentId={user.id} />}
             </motion.div>
           </AnimatePresence>
@@ -610,6 +612,85 @@ function StaffAdmin({ currentId }) {
           <button type="button" className="btn btn-dark" onClick={() => { navigator.clipboard?.writeText(adminUrl); setCopied(true); setTimeout(() => setCopied(false), 2500); }}>{copied ? '✓ Copied' : 'Copy link'}</button>
           <a className="btn btn-primary" style={{ background: 'var(--green)' }} href={`https://wa.me/?text=${encodeURIComponent(`Namaste! Sign in to the Safal Vidyalaya staff portal here: ${adminUrl}`)}`} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" />Share on WhatsApp</a>
         </div>
+      </div>
+    </>
+  );
+}
+
+const emptyQuote = { quote: '', quote_gu: '', quote_hi: '', name: '', name_gu: '', name_hi: '', permission: false, published: false, sort: 0 };
+
+/** Parent testimonials for "Parents speak". Only quotes from parents who agreed to be featured can go live. */
+function TestimonialsAdmin() {
+  const [items, setItems] = useState([]);
+  const [form, setForm] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const load = useCallback(() => listTestimonials({ includeDrafts: true }).then(setItems).catch((e) => { setItems([]); setErr(e.message); }), []);
+  useEffect(() => { load(); }, [load]);
+  const set = (k) => (e) => {
+    const val = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+    // Untick permission and the quote can no longer be live.
+    setForm((f) => ({ ...f, [k]: val, ...(k === 'permission' && !val ? { published: false } : {}) }));
+  };
+
+  async function save(e) {
+    e.preventDefault();
+    if (!form.quote.trim() || !form.name.trim()) return;
+    setBusy(true); setErr('');
+    const { id, created_at, ...row } = form;
+    for (const k of Object.keys(row)) if (row[k] === '') row[k] = null;
+    row.sort = Number(row.sort) || 0;
+    try { if (id) await updateTestimonial(id, row); else await createTestimonial(row); setForm(null); await load(); }
+    catch (e2) { setErr(e2.message || 'Could not save.'); } finally { setBusy(false); }
+  }
+  async function act(fn) { setErr(''); try { await fn(); await load(); } catch (e2) { setErr(e2.message || 'Could not save.'); } }
+  const trio = (k, label, area) => (
+    <div className="grid-2" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
+      {[['', 'English'], ['_gu', 'ગુજરાતી'], ['_hi', 'हिन्दी']].map(([sfx, lang]) => {
+        const Tag = area ? 'textarea' : 'input';
+        return <label key={sfx} className="field">{label} · {lang}<Tag value={form[k + sfx] || ''} onChange={set(k + sfx)} required={!sfx} rows={area ? 4 : undefined} /></label>;
+      })}
+    </div>
+  );
+
+  return (
+    <>
+      <Head title="Parent testimonials" sub="Published quotes appear in “Parents speak” on the Home and Life pages">
+        <button className="btn btn-dark" onClick={() => setForm({ ...emptyQuote, sort: items.length + 1 })}><Icon name="plus" size={18} />New testimonial</button>
+      </Head>
+      <div className="card" style={{ padding: 16, borderRadius: 14, marginBottom: 16, fontSize: 14 }}>
+        Only add a quote if the parent has agreed to have it on the website. Write their name the way they are happy to be shown,
+        for example “Parent of a Std 5 student” or “Meera P., parent”. Leave Gujarati or Hindi empty to show the English text.
+      </div>
+      {err && <p className="form-error" role="alert">{err}</p>}
+      <AnimatePresence>
+        {form && (
+          <motion.form onSubmit={save} className="card" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} style={{ overflow: 'hidden', borderRadius: 16, marginBottom: 16 }}>
+            <div style={{ padding: 20, display: 'grid', gap: 14 }}>
+              {trio('quote', 'What they said', true)}
+              {trio('name', 'Shown as')}
+              <label className="field" style={{ maxWidth: 200 }}>Order on page<input type="number" value={form.sort} onChange={set('sort')} /></label>
+              <label style={{ display: 'flex', gap: 10, alignItems: 'center', fontWeight: 600 }}><input type="checkbox" checked={form.permission} onChange={set('permission')} style={{ width: 18, height: 18 }} />The parent agreed to be quoted on the website</label>
+              <label style={{ display: 'flex', gap: 10, alignItems: 'center', fontWeight: 600, opacity: form.permission ? 1 : 0.5 }}><input type="checkbox" checked={form.published} disabled={!form.permission} onChange={set('published')} style={{ width: 18, height: 18 }} />Show on the website</label>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : form.id ? 'Save changes' : 'Add testimonial'}</button>
+                <button type="button" className="btn btn-ghost" onClick={() => setForm(null)}>Cancel</button>
+              </div>
+            </div>
+          </motion.form>
+        )}
+      </AnimatePresence>
+      <div style={{ display: 'grid', gap: 10 }}>
+        {items.map((q) => (
+          <div key={q.id} className="card" style={{ padding: 16, borderRadius: 14, display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+            <span className={'status ' + (q.published ? 's-Admitted' : 's-Closed')}>{q.published ? 'Live' : 'Hidden'}</span>
+            <span style={{ flex: '1 1 260px', minWidth: 0 }}><b>“{q.quote.length > 90 ? q.quote.slice(0, 90) + '…' : q.quote}”</b><span className="muted" style={{ display: 'block', fontSize: 13 }}>{q.name}{q.permission ? '' : ' · no permission recorded'}</span></span>
+            <button className="btn btn-ghost" style={{ minHeight: 36, padding: '4px 12px' }} disabled={!q.permission} title={q.permission ? '' : 'Tick permission first (Edit)'} onClick={() => act(() => updateTestimonial(q.id, { published: !q.published }))}>{q.published ? 'Hide' : 'Show'}</button>
+            <button className="btn btn-ghost" style={{ minHeight: 36, padding: '4px 12px' }} onClick={() => setForm({ ...emptyQuote, ...q })}>Edit</button>
+            <button className="btn btn-ghost" style={{ minHeight: 36, padding: '4px 12px', color: '#B42318' }} aria-label="Delete testimonial" onClick={() => window.confirm('Delete this testimonial? This cannot be undone.') && act(() => deleteTestimonial(q.id))}><Icon name="trash" size={18} /></button>
+          </div>
+        ))}
+        {!items.length && !err && <p className="muted">No testimonials yet. Until there are some, “Parents speak” shows only the link to the school’s Google reviews.</p>}
       </div>
     </>
   );

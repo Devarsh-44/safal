@@ -5,6 +5,7 @@ import { listNews } from '@/lib/store';
 import { media } from '@/lib/media';
 import PageHero from './PageHero';
 import Sheet from './Sheet';
+import ParentsSpeak from './ParentsSpeak';
 import { Ink, useInView } from './Marks';
 import { Head, useReveal } from './Reveal';
 
@@ -269,23 +270,17 @@ function Board() {
   );
 }
 
+/** Parent testimonials as index cards, plus a link to the school's Google reviews. */
 function Voices() {
   const { t } = useLang();
   const v = t.v3.lp.voices;
-  const [ref, cls] = useReveal(0.2);
-  return (
+  const Wrap = ({ children }) => (
     <Sheet note={v.note}>
       <Head eyebrow={v.eyebrow} title={v.title} />
-      <div className={'cards-notes rv-slide' + cls} ref={ref}>
-        {t.v3.voices.items.map(([q, who]) => (
-          <figure key={who + q.slice(0, 12)} className="index-card">
-            <blockquote>{q}</blockquote>
-            <figcaption>{who}</figcaption>
-          </figure>
-        ))}
-      </div>
+      {children}
     </Sheet>
   );
+  return <ParentsSpeak variant="cards" Wrap={Wrap} />;
 }
 
 export default function LifePage() {
@@ -300,7 +295,7 @@ export default function LifePage() {
       <Wall />
       <Clubs />
       <Board />
-      {t.v3.voices.items.length > 0 && <Voices />}
+      <Voices />
     </>
   );
 }

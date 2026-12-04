@@ -57,7 +57,8 @@ export const v3Strings = {
     life: { note: 'p. 6', eyebrow: 'Life at Safal', title: 'Moments that make a school a second home', caps: ['Yoga Day', 'Mornings on the ground', 'First day smiles', 'Our campus', 'Navratri garba', 'Art and craft'] },
     voices: {
       note: 'p. 7', eyebrow: 'Parents speak', title: 'In their words',
-      items: [], // only real reviews from real parents go here (with their permission)
+      google: { link: 'Read our reviews on Google', none: 'See what families say about Safal Vidyalaya.' },
+      items: [], // unused: testimonials are added by staff in the admin panel
     },
     admissions: {
       note: 'p. 8', eyebrow: 'Admissions 2026–27', a: 'Three steps to', mark: 'join us',
@@ -249,7 +250,8 @@ export const v3Strings = {
     life: { note: 'પાન 6', eyebrow: 'સફળમાં જીવન', title: 'શાળાને બીજું ઘર બનાવતી પળો', caps: ['યોગ દિવસ', 'મેદાન પરની સવાર', 'પહેલા દિવસનું સ્મિત', 'અમારું કેમ્પસ', 'નવરાત્રિના ગરબા', 'કળા અને હસ્તકલા'] },
     voices: {
       note: 'પાન 7', eyebrow: 'વાલીઓ કહે છે', title: 'તેમના શબ્દોમાં',
-      items: [], // only real reviews from real parents go here (with their permission)
+      google: { link: 'Google પર અમારી સમીક્ષાઓ વાંચો', none: 'સફળ વિદ્યાલય વિશે પરિવારો શું કહે છે તે જુઓ.' },
+      items: [], // unused: testimonials are added by staff in the admin panel
     },
     admissions: {
       note: 'પાન 8', eyebrow: 'પ્રવેશ 2026–27', a: 'અમારી સાથે', mark: 'જોડાવાનાં', b: 'ત્રણ પગલાં',
@@ -441,7 +443,8 @@ export const v3Strings = {
     life: { note: 'पृ. 6', eyebrow: 'सफल में जीवन', title: 'वे पल जो स्कूल को दूसरा घर बनाते हैं', caps: ['योग दिवस', 'मैदान पर सुबह', 'पहले दिन की मुस्कान', 'हमारा कैंपस', 'नवरात्रि गरबा', 'कला और शिल्प'] },
     voices: {
       note: 'पृ. 7', eyebrow: 'अभिभावक कहते हैं', title: 'उनके शब्दों में',
-      items: [], // only real reviews from real parents go here (with their permission)
+      google: { link: 'Google पर हमारी समीक्षाएँ पढ़ें', none: 'देखें कि परिवार सफल विद्यालय के बारे में क्या कहते हैं।' },
+      items: [], // unused: testimonials are added by staff in the admin panel
     },
     admissions: {
       note: 'पृ. 8', eyebrow: 'प्रवेश 2026–27', a: 'हमसे', mark: 'जुड़ने के', b: 'तीन कदम',
