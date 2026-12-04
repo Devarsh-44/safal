@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Icon from '../Icons';
-import { isLive, DEMO_ADMIN, signIn, signOut, getUser, listTable, updateRow, listNews, createNews, updateNews, deleteNews, getFileUrl } from '@/lib/store';
+import { isLive, DEMO_ADMIN, signIn, signOut, getUser, getMyRole, listTable, updateRow, listNews, createNews, updateNews, deleteNews, getFileUrl, uploadNewsImage, listJobs, createJob, updateJob, deleteJob, staffApi } from '@/lib/store';
 
 async function openFile(bucket, path) {
   if (!path) return;
@@ -16,6 +16,12 @@ async function openFile(bucket, path) {
 }
 
 const STATUSES = ['New', 'Called', 'Visit booked', 'Admitted', 'Closed'];
+const ROLE_LABEL = { principal: 'Principal', office: 'Office / admissions', teacher: 'Teacher' };
+const ROLE_HELP = {
+  principal: 'Everything, including adding and removing staff',
+  office: 'Admissions, messages, job applications, notices and open roles',
+  teacher: 'Notices only',
+};
 const statusClass = (s) => 's-' + (s || 'New').split(' ')[0];
 const ago = (iso) => {
   const m = Math.round((Date.now() - new Date(iso)) / 60000);
@@ -34,8 +40,15 @@ function toCSV(rows) {
 
 export default function AdminApp() {
   const [user, setUser] = useState(undefined);
+  const [role, setRole] = useState(undefined);
   useEffect(() => { getUser().then((u) => setUser(u ?? null)); }, []);
-  if (user === undefined) {
+  useEffect(() => {
+    if (!user) { setRole(user === null ? null : undefined); return; }
+    setRole(undefined);
+    getMyRole(user).then(setRole).catch(() => setRole(null));
+  }, [user]);
+  const out = async () => { await signOut(); setUser(null); };
+  if (user === undefined || (user && role === undefined)) {
     return (
       <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: 'var(--ink)', color: '#fff', fontSize: 16 }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
@@ -46,7 +59,22 @@ export default function AdminApp() {
     );
   }
   if (!user) return <Login onIn={setUser} />;
-  return <Dashboard user={user} onOut={async () => { await signOut(); setUser(null); }} />;
+  if (!role) return <NoAccess email={user.email} onOut={out} />;
+  return <Dashboard user={user} role={role} onOut={out} />;
+}
+
+function NoAccess({ email, onOut }) {
+  return (
+    <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: 'var(--ink)', padding: 16 }}>
+      <div className="card" style={{ width: '100%', maxWidth: 440, padding: 32, display: 'grid', gap: 14 }}>
+        <h1 className="display h3" style={{ margin: 0 }}>No access yet</h1>
+        <p style={{ margin: 0 }}>You are signed in as <b>{email}</b>, but this account has not been given a role, or it has been switched off.</p>
+        <p className="muted" style={{ margin: 0 }}>Ask the principal to give you access from Staff accounts.</p>
+        <button className="btn btn-dark" onClick={onOut}>Sign out</button>
+        <Link href="/" style={{ fontSize: 15 }}>← Back to website</Link>
+      </div>
+    </div>
+  );
 }
 
 function Login({ onIn }) {
@@ -74,27 +102,30 @@ function Login({ onIn }) {
   );
 }
 
-function Dashboard({ user, onOut }) {
-  const [tab, setTab] = useState('enquiries');
+function Dashboard({ user, role, onOut }) {
+  const office = role === 'principal' || role === 'office';
+  const [tab, setTab] = useState(office ? 'enquiries' : 'news');
   const [data, setData] = useState({ enquiries: [], messages: [], applications: [] });
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
+    if (!office) { setLoading(false); return; }
     setLoading(true);
     const [enquiries, messages, applications] = await Promise.all(['enquiries', 'messages', 'applications'].map((t) => listTable(t).catch(() => [])));
     setData({ enquiries, messages, applications });
     setLoading(false);
-  }, []);
+  }, [office]);
   useEffect(() => { load(); }, [load]);
 
   const newCount = data.enquiries.filter((e) => e.status === 'New').length;
   const tabs = [
-    ['enquiries', 'Enquiries', newCount],
-    ['messages', 'Messages', data.messages.filter((m) => !m.handled).length],
-    ['applications', 'Job applications', data.applications.filter((a) => a.status === 'New').length],
-    ['news', 'News & events', 0],
-    ['staff', 'Staff accounts', 0],
-  ];
+    office && ['enquiries', 'Enquiries', newCount],
+    office && ['messages', 'Messages', data.messages.filter((m) => !m.handled).length],
+    office && ['applications', 'Job applications', data.applications.filter((a) => a.status === 'New').length],
+    ['news', 'Notice board', 0],
+    office && ['jobs', 'Open roles (Careers)', 0],
+    role === 'principal' && ['staff', 'Staff accounts', 0],
+  ].filter(Boolean);
 
   return (
     <>
@@ -108,7 +139,7 @@ function Dashboard({ user, onOut }) {
             </button>
           ))}
           <div style={{ marginTop: 'auto', padding: 10, fontSize: 13, display: 'grid', gap: 8 }}>
-            <span style={{ overflowWrap: 'anywhere' }}>{user.email}</span>
+            <span style={{ overflowWrap: 'anywhere' }}>{user.email}<br /><b style={{ color: '#fff' }}>{ROLE_LABEL[role]}</b></span>
             <Link href="/" style={{ color: '#C9CEE6' }}>View website ↗</Link>
             <button onClick={onOut} style={{ padding: 0, display: 'flex', gap: 6, alignItems: 'center', justifyContent: 'flex-start' }}><Icon name="logout" size={16} />Sign out</button>
           </div>
@@ -116,11 +147,12 @@ function Dashboard({ user, onOut }) {
         <div className="admin-main">
           <AnimatePresence mode="wait">
             <motion.div key={tab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-              {tab === 'enquiries' && <Enquiries rows={data.enquiries} loading={loading} reload={load} />}
-              {tab === 'messages' && <Messages rows={data.messages} reload={load} />}
-              {tab === 'applications' && <Applications rows={data.applications} reload={load} />}
+              {office && tab === 'enquiries' && <Enquiries rows={data.enquiries} loading={loading} reload={load} />}
+              {office && tab === 'messages' && <Messages rows={data.messages} reload={load} />}
+              {office && tab === 'applications' && <Applications rows={data.applications} reload={load} />}
               {tab === 'news' && <NewsAdmin />}
-              {tab === 'staff' && <StaffAdmin currentEmail={user.email} />}
+              {office && tab === 'jobs' && <JobsAdmin />}
+              {role === 'principal' && tab === 'staff' && <StaffAdmin currentId={user.id} />}
             </motion.div>
           </AnimatePresence>
         </div>
@@ -179,7 +211,7 @@ function Enquiries({ rows, loading, reload }) {
                 <tr key={r.id} className="clickable" onClick={() => setSelId(r.id)}>
                   <td><b>{r.student_name || r.parent_name}</b><span className="muted" style={{ display: 'block', fontSize: 13 }}>{r.student_name ? r.parent_name + ' · ' : ''}{r.phone}</span></td>
                   <td>{stdLabel(r)}</td><td>{r.medium}</td><td>{r.campus}</td>
-                  <td className="muted">{r.source === 'callback' ? 'Callback' : 'Online form'}</td>
+                  <td className="muted">{r.source === 'website' ? 'Online form' : r.source === 'callback' || r.source === 'home-v3' ? 'Callback' : r.source || '—'}</td>
                   <td className="muted">{ago(r.created_at)}</td>
                   <td><span className={'status ' + statusClass(r.status)}>{r.status}</span></td>
                 </tr>
@@ -324,17 +356,28 @@ function NewsAdmin() {
   useEffect(() => { load(); }, [load]);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
 
+  const [err, setErr] = useState('');
   async function save(e) {
     e.preventDefault();
     if (!form.title.trim()) return;
-    setBusy(true);
+    setBusy(true); setErr('');
     const { id, created_at, ...row } = form;
-    try { if (id) await updateNews(id, row); else await createNews(row); setForm(null); await load(); } finally { setBusy(false); }
+    try { if (id) await updateNews(id, row); else await createNews(row); setForm(null); await load(); }
+    catch (e2) { setErr(e2.message || 'Could not save.'); } finally { setBusy(false); }
   }
+  async function pickPhoto(file) {
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { setErr('Use a JPG, PNG or WebP photo.'); return; }
+    if (file.size > 5 * 1024 * 1024) { setErr('That photo is over 5 MB. Please use a smaller one.'); return; }
+    setBusy(true); setErr('');
+    try { const url = await uploadNewsImage(file); setForm((f) => ({ ...f, image_url: url })); }
+    catch (e2) { setErr(e2.message || 'Could not upload the photo.'); } finally { setBusy(false); }
+  }
+  async function act(fn) { setErr(''); try { await fn(); await load(); } catch (e2) { setErr(e2.message || 'Could not save.'); } }
 
   return (
     <>
-      <Head title="News & events" sub="Posts appear on the homepage and the News page">
+      <Head title="Notice board" sub="Published notices appear on the website's notice board (Life at Safal page)">
         <button className="btn btn-dark" onClick={() => setForm({ ...emptyNews })}><Icon name="plus" size={18} />New post</button>
       </Head>
       <AnimatePresence>
@@ -346,28 +389,39 @@ function NewsAdmin() {
                 <label className="field">Tag<input value={form.tag} onChange={set('tag')} /></label>
                 <label className="field">Type<select value={form.type} onChange={set('type')}><option value="photo">Photo / post</option><option value="video">Video</option></select></label>
                 <label className="field">Date<input type="date" value={form.date} onChange={set('date')} /></label>
-                <label className="field">Image URL<input value={form.image_url} onChange={set('image_url')} placeholder="https://…" /></label>
+              </div>
+              <div className="field">Photo (optional)
+                <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+                  {form.image_url && <img src={form.image_url} alt="" style={{ width: 96, height: 72, objectFit: 'cover', borderRadius: 8 }} />}
+                  <label className="btn btn-ghost" style={{ cursor: 'pointer' }}>{form.image_url ? 'Change photo' : 'Upload photo'}
+                    <input type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => pickPhoto(e.target.files?.[0])} />
+                  </label>
+                  {form.image_url && <button type="button" className="btn btn-ghost" onClick={() => setForm({ ...form, image_url: '' })}>Remove photo</button>}
+                  <span className="muted" style={{ fontSize: 13 }}>JPG, PNG or WebP, up to 5 MB</span>
+                </div>
               </div>
               {form.type === 'video' && <label className="field">YouTube link<input value={form.video_url} onChange={set('video_url')} placeholder="https://youtube.com/…" /></label>}
               <label className="field">Text<textarea value={form.body} onChange={set('body')} /></label>
               <label style={{ display: 'flex', gap: 10, alignItems: 'center', fontWeight: 600 }}><input type="checkbox" checked={form.published} onChange={set('published')} style={{ width: 18, height: 18 }} />Published</label>
+              {err && <p className="form-error" role="alert" style={{ margin: 0 }}>{err}</p>}
               <div style={{ display: 'flex', gap: 8 }}>
-                <button className="btn btn-primary" disabled={busy}>{form.id ? 'Save changes' : 'Publish post'}</button>
+                <button className="btn btn-primary" disabled={busy}>{busy ? 'Please wait…' : form.id ? 'Save changes' : 'Publish post'}</button>
                 <button type="button" className="btn btn-ghost" onClick={() => setForm(null)}>Cancel</button>
               </div>
             </div>
           </motion.form>
         )}
       </AnimatePresence>
+      {err && !form && <p className="form-error" role="alert">{err}</p>}
       <div style={{ display: 'grid', gap: 10 }}>
         <AnimatePresence>
           {items.map((n) => (
             <motion.div key={n.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, x: 40 }} className="card" style={{ padding: 16, borderRadius: 14, display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
               <span className={'status ' + (n.published ? 's-Admitted' : 's-Closed')}>{n.published ? 'Live' : 'Draft'}</span>
               <span style={{ flex: '1 1 260px', minWidth: 0 }}><b>{n.title}</b><span className="muted" style={{ display: 'block', fontSize: 13 }}>{n.tag} · {n.type} · {n.date}</span></span>
-              <button className="btn btn-ghost" style={{ minHeight: 36, padding: '4px 12px' }} onClick={async () => { await updateNews(n.id, { published: !n.published }); load(); }}>{n.published ? 'Unpublish' : 'Publish'}</button>
+              <button className="btn btn-ghost" style={{ minHeight: 36, padding: '4px 12px' }} onClick={() => act(() => updateNews(n.id, { published: !n.published }))}>{n.published ? 'Unpublish' : 'Publish'}</button>
               <button className="btn btn-ghost" style={{ minHeight: 36, padding: '4px 12px' }} onClick={() => setForm({ ...emptyNews, ...n })}>Edit</button>
-              <button className="btn btn-ghost" style={{ minHeight: 36, padding: '4px 12px', color: '#B42318' }} aria-label={'Delete ' + n.title} onClick={async () => { await deleteNews(n.id); load(); }}><Icon name="trash" size={18} /></button>
+              <button className="btn btn-ghost" style={{ minHeight: 36, padding: '4px 12px', color: '#B42318' }} aria-label={'Delete ' + n.title} onClick={() => window.confirm('Delete this notice? This cannot be undone.') && act(() => deleteNews(n.id))}><Icon name="trash" size={18} /></button>
             </motion.div>
           ))}
         </AnimatePresence>
@@ -376,177 +430,187 @@ function NewsAdmin() {
   );
 }
 
-function StaffAdmin({ currentEmail }) {
-  const [staffList, setStaffList] = useState([]);
-  const [configured, setConfigured] = useState(true);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+const emptyJob = { title: '', title_gu: '', title_hi: '', level: '', level_gu: '', level_hi: '', medium: '', medium_gu: '', medium_hi: '', body: '', body_gu: '', body_hi: '', campus: 'gandhinagar', type: 'teaching', sort: 0, published: true };
+
+/** Open roles shown on the Careers page. English is required; Gujarati and Hindi fall back to English when empty. */
+function JobsAdmin() {
+  const [items, setItems] = useState([]);
+  const [form, setForm] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const load = useCallback(() => listJobs({ includeDrafts: true }).then(setItems).catch((e) => { setItems([]); setErr(e.message); }), []);
+  useEffect(() => { load(); }, [load]);
+  const set = (k) => (e) => setForm({ ...form, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
+
+  async function save(e) {
+    e.preventDefault();
+    if (!form.title.trim()) return;
+    setBusy(true); setErr('');
+    const { id, created_at, ...row } = form;
+    // Empty translations are saved as null so the site shows the English text instead.
+    for (const k of Object.keys(row)) if (row[k] === '') row[k] = null;
+    row.sort = Number(row.sort) || 0;
+    try { if (id) await updateJob(id, row); else await createJob(row); setForm(null); await load(); }
+    catch (e2) { setErr(e2.message || 'Could not save.'); } finally { setBusy(false); }
+  }
+  async function act(fn) { setErr(''); try { await fn(); await load(); } catch (e2) { setErr(e2.message || 'Could not save.'); } }
+  const trio = (k, label, area) => (
+    <div className="grid-2" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
+      {[['', 'English'], ['_gu', 'ગુજરાતી'], ['_hi', 'हिन्दी']].map(([sfx, lang]) => {
+        const Tag = area ? 'textarea' : 'input';
+        return <label key={sfx} className="field">{label} · {lang}<Tag value={form[k + sfx] || ''} onChange={set(k + sfx)} required={k === 'title' && !sfx} rows={area ? 3 : undefined} /></label>;
+      })}
+    </div>
+  );
+
+  return (
+    <>
+      <Head title="Open roles (Careers)" sub="Published roles appear on the Careers page; applicants pick one in the form">
+        <button className="btn btn-dark" onClick={() => setForm({ ...emptyJob, sort: items.length + 1 })}><Icon name="plus" size={18} />New role</button>
+      </Head>
+      {err && <p className="form-error" role="alert">{err}</p>}
+      <AnimatePresence>
+        {form && (
+          <motion.form onSubmit={save} className="card" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} style={{ overflow: 'hidden', borderRadius: 16, marginBottom: 16 }}>
+            <div style={{ padding: 20, display: 'grid', gap: 14 }}>
+              <p className="muted" style={{ margin: 0, fontSize: 14 }}>English is required. Leave Gujarati or Hindi empty to show the English text in that language.</p>
+              {trio('title', 'Role title')}
+              {trio('level', 'Standards / desk (e.g. Std 9–10)')}
+              {trio('medium', 'Medium / languages')}
+              {trio('body', 'One-line description', true)}
+              <div className="grid-2" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
+                <label className="field">Type<select value={form.type} onChange={set('type')}><option value="teaching">Teaching</option><option value="staff">Non-teaching</option></select></label>
+                <label className="field">Campus<select value={form.campus} onChange={set('campus')}><option value="gandhinagar">Gandhinagar</option><option value="ahmedabad">Ahmedabad</option></select></label>
+                <label className="field">Order on page<input type="number" value={form.sort} onChange={set('sort')} /></label>
+              </div>
+              <label style={{ display: 'flex', gap: 10, alignItems: 'center', fontWeight: 600 }}><input type="checkbox" checked={form.published} onChange={set('published')} style={{ width: 18, height: 18 }} />Show on the website</label>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <button className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : form.id ? 'Save changes' : 'Add role'}</button>
+                <button type="button" className="btn btn-ghost" onClick={() => setForm(null)}>Cancel</button>
+              </div>
+            </div>
+          </motion.form>
+        )}
+      </AnimatePresence>
+      <div style={{ display: 'grid', gap: 10 }}>
+        {items.map((j) => (
+          <div key={j.id} className="card" style={{ padding: 16, borderRadius: 14, display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+            <span className={'status ' + (j.published ? 's-Admitted' : 's-Closed')}>{j.published ? 'Live' : 'Hidden'}</span>
+            <span style={{ flex: '1 1 260px', minWidth: 0 }}><b>{j.title}</b><span className="muted" style={{ display: 'block', fontSize: 13 }}>{[j.level, j.medium, j.campus === 'ahmedabad' ? 'Ahmedabad' : 'Gandhinagar', j.type === 'staff' ? 'Non-teaching' : 'Teaching'].filter(Boolean).join(' · ')}</span></span>
+            <button className="btn btn-ghost" style={{ minHeight: 36, padding: '4px 12px' }} onClick={() => act(() => updateJob(j.id, { published: !j.published }))}>{j.published ? 'Hide' : 'Show'}</button>
+            <button className="btn btn-ghost" style={{ minHeight: 36, padding: '4px 12px' }} onClick={() => setForm({ ...emptyJob, ...j })}>Edit</button>
+            <button className="btn btn-ghost" style={{ minHeight: 36, padding: '4px 12px', color: '#B42318' }} aria-label={'Delete ' + j.title} onClick={() => window.confirm(`Delete "${j.title}"? This cannot be undone.`) && act(() => deleteJob(j.id))}><Icon name="trash" size={18} /></button>
+          </div>
+        ))}
+        {!items.length && !err && <p className="muted">No roles yet. When none are shown, the Careers page asks people to send their CV anyway.</p>}
+      </div>
+    </>
+  );
+}
+
+/** Principal only: add, invite, re-role, switch off, reset the password of, or remove staff logins. */
+function StaffAdmin({ currentId }) {
+  const [list, setList] = useState(null);
+  const [form, setForm] = useState({ name: '', email: '', role: 'teacher', password: '' });
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
   const [copied, setCopied] = useState(false);
-
   const adminUrl = typeof window !== 'undefined' ? `${window.location.origin}/admin` : '/admin';
 
-  const loadStaff = useCallback(async () => {
-    try {
-      const res = await fetch('/api/admin/staff');
-      const d = await res.json();
-      setConfigured(d.configured !== false);
-      if (d.users) setStaffList(d.users);
-    } catch {
-      setConfigured(false);
-    }
+  const load = useCallback(async () => {
+    try { setList((await staffApi('GET')).users); } catch (e) { setErr(e.message); setList([]); }
   }, []);
+  useEffect(() => { load(); }, [load]);
 
-  useEffect(() => { loadStaff(); }, [loadStaff]);
-
-  const copyLoginLink = () => {
-    try {
-      navigator.clipboard.writeText(adminUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {}
+  async function run(body, after) {
+    setBusy(true); setMsg(''); setErr('');
+    try { const d = await staffApi('POST', body); setMsg(d.message || 'Done.'); after?.(); await load(); }
+    catch (e) { setErr(e.message); } finally { setBusy(false); }
+  }
+  const add = (action) => (e) => {
+    e?.preventDefault();
+    run({ action, ...form }, () => setForm({ name: '', email: '', role: 'teacher', password: '' }));
   };
-
-  async function handleCreate(e) {
-    e.preventDefault();
-    setBusy(true); setMsg(''); setErr('');
-    try {
-      const res = await fetch('/api/admin/staff', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, action: 'create' }),
-      });
-      const d = await res.json();
-      if (!res.ok) throw new Error(d.error || 'Failed to create account');
-      setMsg(`Staff account created for ${email}!`);
-      setEmail(''); setPassword('');
-      loadStaff();
-    } catch (e2) {
-      setErr(e2.message);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function handleInvite(e) {
-    e.preventDefault();
-    if (!email) { setErr('Please enter staff email first.'); return; }
-    setBusy(true); setMsg(''); setErr('');
-    try {
-      const res = await fetch('/api/admin/staff', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, action: 'invite' }),
-      });
-      const d = await res.json();
-      if (!res.ok) throw new Error(d.error || 'Failed to send invite');
-      setMsg(d.message || 'Invitation email sent successfully!');
-      setEmail('');
-      loadStaff();
-    } catch (e2) {
-      setErr(e2.message);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  const waShareText = `Namaste! Here is your login link for the Safal Vidyalaya Staff Portal: ${adminUrl}`;
+  const setF = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const resetPassword = (u) => {
+    const p = window.prompt(`New password for ${u.email} (at least 8 characters):`);
+    if (p) run({ action: 'password', user_id: u.id, password: p });
+  };
+  const remove = (u) => window.confirm(`Remove ${u.email}? They will no longer be able to sign in. This cannot be undone.`) && run({ action: 'remove', user_id: u.id });
 
   return (
     <>
-      <Head title="Staff team & access" sub="Invite teachers and administrators to manage admissions" />
+      <Head title="Staff accounts" sub="Only the principal sees this page" />
 
-      {/* Shareable Link Card */}
-      <div className="card" style={{ padding: 22, borderRadius: 16, marginBottom: 20 }}>
-        <h3 style={{ margin: '0 0 8px', fontSize: 18 }}>Direct Link for Staff</h3>
-        <p className="muted" style={{ margin: '0 0 14px', fontSize: 14 }}>
-          Send this link to any teacher or staff member. They will see the staff login screen.
-        </p>
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-          <input
-            readOnly
-            value={adminUrl}
-            style={{ flex: '1 1 280px', padding: '10px 14px', borderRadius: 10, border: '1.5px solid var(--line-2)', background: 'var(--mist)' }}
-          />
-          <button type="button" className="btn btn-dark" onClick={copyLoginLink}>
-            {copied ? '✓ Link Copied!' : 'Copy Portal Link'}
-          </button>
-          <a
-            className="btn btn-primary"
-            style={{ background: 'var(--green)' }}
-            href={`https://wa.me/?text=${encodeURIComponent(waShareText)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Icon name="whatsapp" />Share via WhatsApp
-          </a>
-        </div>
+      <div className="card" style={{ padding: 22, borderRadius: 16, marginBottom: 20, display: 'grid', gap: 8 }}>
+        <h3 style={{ margin: 0, fontSize: 18 }}>What each role can do</h3>
+        {Object.entries(ROLE_LABEL).map(([k, label]) => <p key={k} style={{ margin: 0, fontSize: 14 }}><b>{label}:</b> {ROLE_HELP[k]}</p>)}
       </div>
 
-      {/* Account Creation or Supabase Instructions */}
       <div className="card" style={{ padding: 22, borderRadius: 16, marginBottom: 20 }}>
-        <h3 style={{ margin: '0 0 8px', fontSize: 18 }}>Add or Invite a Staff Member</h3>
-
-        {configured ? (
-          <form onSubmit={handleCreate} style={{ display: 'grid', gap: 14, maxWidth: 520, marginTop: 12 }}>
-            <label className="field">Staff Email
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="teacher@safalvidhyalaya.com" required />
-            </label>
-            <label className="field">Initial Password
-              <input type="text" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="e.g. Safal2026!" />
-            </label>
-            {msg && <p style={{ color: 'var(--green)', margin: 0, fontWeight: 600 }}>{msg}</p>}
-            {err && <p className="form-error" style={{ margin: 0 }}>{err}</p>}
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <button className="btn btn-dark" disabled={busy || !password}>
-                {busy ? 'Creating…' : 'Create Staff Account'}
-              </button>
-              <button type="button" className="btn btn-ghost" disabled={busy} onClick={handleInvite}>
-                Send Email Invite Link Instead
-              </button>
-            </div>
-          </form>
-        ) : (
-          <div style={{ marginTop: 12, display: 'grid', gap: 12 }}>
-            <p style={{ margin: 0, lineHeight: 1.6 }}>
-              You can add staff in <b>30 seconds</b> from your free Supabase Dashboard:
-            </p>
-            <ol style={{ margin: 0, paddingLeft: 20, display: 'grid', gap: 8, fontSize: 14 }}>
-              <li>Open your project at <b>supabase.com</b> → <b>Authentication</b> → <b>Users</b>.</li>
-              <li>Click <b>Add user</b> → <b>Create user</b> (type email + temporary password) OR <b>Send invite</b> (sends them an activation email).</li>
-              <li>Then send them your portal link above!</li>
-            </ol>
-            <div style={{ marginTop: 8, padding: 12, background: 'var(--mist)', borderRadius: 10, fontSize: 13, color: 'var(--slate)' }}>
-              💡 <i>Pro tip: To create accounts directly from this form without opening Supabase, add <code>SUPABASE_SERVICE_ROLE_KEY</code> into your <code>.env.local</code>.</i>
-            </div>
+        <h3 style={{ margin: '0 0 12px', fontSize: 18 }}>Add a staff member</h3>
+        <form onSubmit={add('create')} style={{ display: 'grid', gap: 14, maxWidth: 560 }}>
+          <div className="grid-2">
+            <label className="field">Name<input value={form.name} onChange={setF('name')} placeholder="e.g. Meera Patel" /></label>
+            <label className="field">Email<input type="email" value={form.email} onChange={setF('email')} required /></label>
+            <label className="field">Role<select value={form.role} onChange={setF('role')}>{Object.entries(ROLE_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
+            <label className="field">First password<input type="text" value={form.password} onChange={setF('password')} placeholder="At least 8 characters" autoComplete="off" /></label>
           </div>
-        )}
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <button className="btn btn-dark" disabled={busy || form.password.length < 8}>Create account</button>
+            <button type="button" className="btn btn-ghost" disabled={busy || !form.email} onClick={add('invite')}>Email them an invite instead</button>
+          </div>
+        </form>
       </div>
 
-      {/* Current Team */}
-      {staffList.length > 0 && (
-        <div className="card" style={{ borderRadius: 16, overflow: 'hidden' }}>
-          <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--line)', fontWeight: 700 }}>
-            Registered Staff ({staffList.length})
-          </div>
-          <div className="table-wrap">
-            <table className="data">
-              <thead><tr><th>Email</th><th>Created</th><th>Last Login</th></tr></thead>
-              <tbody>
-                {staffList.map((u) => (
+      {msg && <p style={{ color: 'var(--green)', fontWeight: 600 }}>{msg}</p>}
+      {err && <p className="form-error" role="alert">{err}</p>}
+
+      <div className="card" style={{ borderRadius: 16, overflow: 'hidden', marginBottom: 20 }}>
+        <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--line)', fontWeight: 700 }}>Everyone who can sign in {list && `(${list.length})`}</div>
+        <div className="table-wrap">
+          <table className="data">
+            <thead><tr><th>Person</th><th>Role</th><th>Access</th><th>Last sign-in</th><th /></tr></thead>
+            <tbody>
+              {(list || []).map((u) => {
+                const me = u.id === currentId;
+                return (
                   <tr key={u.id}>
-                    <td><b>{u.email}</b> {u.email === currentEmail && <span style={{ fontSize: 12, color: 'var(--slate)' }}>(you)</span>}</td>
-                    <td className="muted">{ago(u.created_at)}</td>
-                    <td className="muted">{u.last_sign_in_at ? ago(u.last_sign_in_at) : 'Not yet'}</td>
+                    <td><b>{u.name || u.email}</b>{me && <span className="muted"> (you)</span>}{u.name && <span className="muted" style={{ display: 'block', fontSize: 13 }}>{u.email}</span>}</td>
+                    <td>
+                      <select value={u.role || ''} disabled={busy || me} aria-label={'Role for ' + u.email} onChange={(e) => run({ action: 'update', user_id: u.id, role: e.target.value, active: true })} style={{ padding: '6px 8px', borderRadius: 8, border: '1.5px solid var(--line-2)' }}>
+                        {!u.role && <option value="">No access</option>}
+                        {Object.entries(ROLE_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+                      </select>
+                    </td>
+                    <td>
+                      {u.role ? (
+                        <button className="btn btn-ghost" style={{ minHeight: 32, padding: '2px 10px', fontSize: 13 }} disabled={busy || me} onClick={() => run({ action: 'update', user_id: u.id, active: !u.active })}>{u.active ? 'On · switch off' : 'Off · switch on'}</button>
+                      ) : <span className="muted" style={{ fontSize: 13 }}>Pick a role to give access</span>}
+                    </td>
+                    <td className="muted">{u.last_sign_in_at ? ago(u.last_sign_in_at) : u.confirmed ? 'Not yet' : 'Invite not accepted'}</td>
+                    <td style={{ whiteSpace: 'nowrap' }}>
+                      <button className="btn btn-ghost" style={{ minHeight: 32, padding: '2px 10px', fontSize: 13 }} disabled={busy} onClick={() => resetPassword(u)}>Set password</button>
+                      {!me && <button className="btn btn-ghost" style={{ minHeight: 32, padding: '2px 10px', fontSize: 13, color: '#B42318' }} disabled={busy} onClick={() => remove(u)}>Remove</button>}
+                    </td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                );
+              })}
+            </tbody>
+          </table>
+          {list === null && <p className="muted" style={{ padding: 20, margin: 0 }}>Loading…</p>}
         </div>
-      )}
+      </div>
+
+      <div className="card" style={{ padding: 22, borderRadius: 16 }}>
+        <h3 style={{ margin: '0 0 8px', fontSize: 18 }}>Staff sign-in link</h3>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
+          <input readOnly value={adminUrl} style={{ flex: '1 1 280px', padding: '10px 14px', borderRadius: 10, border: '1.5px solid var(--line-2)', background: 'var(--mist)' }} />
+          <button type="button" className="btn btn-dark" onClick={() => { navigator.clipboard?.writeText(adminUrl); setCopied(true); setTimeout(() => setCopied(false), 2500); }}>{copied ? '✓ Copied' : 'Copy link'}</button>
+          <a className="btn btn-primary" style={{ background: 'var(--green)' }} href={`https://wa.me/?text=${encodeURIComponent(`Namaste! Sign in to the Safal Vidyalaya staff portal here: ${adminUrl}`)}`} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" />Share on WhatsApp</a>
+        </div>
+      </div>
     </>
   );
 }

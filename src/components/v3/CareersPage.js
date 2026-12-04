@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLang } from '@/lib/i18n';
 import { school } from '@/lib/content';
 import { media } from '@/lib/media';
-import { createApplication, uploadFile } from '@/lib/store';
+import { createApplication, uploadFile, listJobs } from '@/lib/store';
 import { validPhone } from '@/lib/validate';
 import { v3Strings } from '@/lib/v3Strings';
 import PageHero from './PageHero';
@@ -11,17 +11,21 @@ import Sheet from './Sheet';
 import { Ink, useInView } from './Marks';
 import { Head, useReveal } from './Reveal';
 
-// Facts about each sample role that don't change with language, in the order of t.v3.cr.roles.items.
-const ROLES = [
-  { id: 'maths', campus: 'gandhinagar', type: 'teaching', tint: '#DDF2FC' },
-  { id: 'physics', campus: 'gandhinagar', type: 'teaching', tint: '#DCF3E6' },
-  { id: 'primary', campus: 'ahmedabad', type: 'teaching', tint: '#FFF1C9' },
-  { id: 'robotics', campus: 'gandhinagar', type: 'teaching', tint: '#E9E3FF' },
-  { id: 'sports', campus: 'gandhinagar', type: 'teaching', tint: '#FDE7DA' },
-  { id: 'office', campus: 'gandhinagar', type: 'staff', tint: '#FCE4EE' },
-];
-// The admin panel lists applications in English, so the role saved is always the English title.
-const ROLE_EN = v3Strings.en.cr.roles.items.map(([title]) => title);
+// Open roles come from the `jobs` table, which the principal and office edit in the admin panel.
+const TINTS = ['#DDF2FC', '#DCF3E6', '#FFF1C9', '#E9E3FF', '#FDE7DA', '#FCE4EE'];
+/** A job field in the visitor's language, falling back to English. */
+const tr = (job, k, lang) => (lang !== 'en' && job[`${k}_${lang}`]) || job[k] || '';
+
+/** Loads the published open roles once; null while loading. */
+function useJobs() {
+  const [jobs, setJobs] = useState(null);
+  useEffect(() => {
+    let on = true;
+    listJobs().then((rows) => on && setJobs(rows)).catch(() => on && setJobs([]));
+    return () => { on = false; };
+  }, []);
+  return jobs;
+}
 const CV_TYPES = /\.(pdf|docx?)$/i;
 const CV_MAX = 5 * 1024 * 1024;
 const WHY_TINTS = ['#FCE4EE', '#DDF2FC', '#DCF3E6', '#FFF1C9'];
@@ -48,14 +52,15 @@ function Why() {
 }
 
 /** Open roles pinned as notices, filtered by type and campus. "Apply" hands the role to the form below. */
-function Roles({ onApply }) {
+function Roles({ jobs, onApply }) {
   const { t, lang } = useLang();
   const v = t.v3.cr.roles;
   const [type, setType] = useState('all');
   const [campus, setCampus] = useState('all');
   const [ref, cls] = useReveal(0.15);
   const campusName = (id) => { const c = school.campuses.find((x) => x.id === id); return c ? c[lang] || c.name : id; };
-  const shown = ROLES.map((r, i) => i).filter((i) => (type === 'all' || ROLES[i].type === type) && (campus === 'all' || ROLES[i].campus === campus));
+  const all = jobs || [];
+  const shown = all.filter((j) => (type === 'all' || j.type === type) && (campus === 'all' || j.campus === campus));
   return (
     <Sheet id="roles" note={v.note}>
       <Head eyebrow={v.eyebrow} title={v.title} />
@@ -72,26 +77,26 @@ function Roles({ onApply }) {
         </div>
       </div>
       <ul className={'jobs rv-drop' + cls} ref={ref}>
-        {shown.map((i) => {
-          const [title, std, medium, body] = v.items[i];
-          return (
-            <li key={ROLES[i].id} className="job" style={{ '--tint': ROLES[i].tint }}>
-              <div className="job-top">
-                <span className="tag">{ROLES[i].type === 'teaching' ? v.teaching : v.staff}</span>
-                <span className="tag ghost">{v.fulltime}</span>
-              </div>
-              <h3>{title}</h3>
-              <p>{body}</p>
-              <ul className="facts">
-                <li>{std}</li><li>{medium}</li><li>{campusName(ROLES[i].campus)}</li>
-              </ul>
-              <button type="button" className="btn btn-ink" onClick={() => onApply(i)}>{v.apply} →</button>
-            </li>
-          );
-        })}
+        {shown.map((j) => (
+          <li key={j.id} className="job" style={{ '--tint': TINTS[all.indexOf(j) % TINTS.length] }}>
+            <div className="job-top">
+              <span className="tag">{j.type === 'teaching' ? v.teaching : v.staff}</span>
+              <span className="tag ghost">{v.fulltime}</span>
+            </div>
+            <h3>{tr(j, 'title', lang)}</h3>
+            {tr(j, 'body', lang) && <p>{tr(j, 'body', lang)}</p>}
+            <ul className="facts">
+              {tr(j, 'level', lang) && <li>{tr(j, 'level', lang)}</li>}
+              {tr(j, 'medium', lang) && <li>{tr(j, 'medium', lang)}</li>}
+              <li>{campusName(j.campus)}</li>
+            </ul>
+            <button type="button" className="btn btn-ink" onClick={() => onApply(j.id)}>{v.apply} →</button>
+          </li>
+        ))}
       </ul>
-      {shown.length === 0 && <p className="board-msg">{v.empty}</p>}
-      <p className="confirm">{v.sample}</p>
+      {jobs && all.length === 0 && <p className="board-msg">{v.none}</p>}
+      {all.length > 0 && shown.length === 0 && <p className="board-msg">{v.empty}</p>}
+      {all.length > 0 && <p className="confirm">{v.sample}</p>}
     </Sheet>
   );
 }
@@ -120,10 +125,9 @@ function Steps() {
  * The application: three pages of a notebook that turn as you go. Picking a role on a notice above
  * fills it in here. The chosen CV clips onto the page. Saves to `applications`, CV to the `resumes` bucket.
  */
-function ApplyForm({ role, roleNonce }) {
-  const { t } = useLang();
+function ApplyForm({ jobs, role, roleNonce }) {
+  const { t, lang } = useLang();
   const v = t.v3.cr.form;
-  const roles = t.v3.cr.roles.items;
   const blank = { name: '', phone: '', email: '', address: '', role: '', subject: '', qualification: '', experience: '', joining_date: '', message: '' };
   const [f, setF] = useState(blank);
   const [cv, setCv] = useState(null);
@@ -137,7 +141,7 @@ function ApplyForm({ role, roleNonce }) {
   // A notice's "Apply" picks the role and brings the form into view.
   useEffect(() => {
     if (role === null) return;
-    setF((x) => ({ ...x, role: String(role) }));
+    setF((x) => ({ ...x, role }));
     setErr((e) => ({ ...e, role: undefined }));
   }, [role, roleNonce]);
 
@@ -175,7 +179,8 @@ function ApplyForm({ role, roleNonce }) {
     setStatus('sending');
     try {
       const resume_path = await uploadFile('resumes', cv);
-      const roleName = f.role === 'other' ? 'General application' : ROLE_EN[Number(f.role)];
+      // The admin panel lists applications in English, so the role saved is always the English title.
+      const roleName = (f.role !== 'other' && (jobs || []).find((j) => j.id === f.role)?.title) || 'General application';
       await createApplication({
         name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim(), address: f.address.trim() || null,
         // Add the subject unless the role title already names it ("Science teacher (Physics)" + "Physics").
@@ -234,7 +239,7 @@ function ApplyForm({ role, roleNonce }) {
               <span>{v.role}</span>
               <select value={f.role} onChange={set('role')} aria-invalid={!!err.role}>
                 <option value="" disabled>—</option>
-                {roles.map(([title], i) => <option key={title} value={String(i)}>{title}</option>)}
+                {(jobs || []).map((j) => <option key={j.id} value={j.id}>{tr(j, 'title', lang)}</option>)}
                 <option value="other">{v.other}</option>
               </select>
               {err.role && <em className="err" role="alert">{err.role}</em>}
@@ -289,9 +294,10 @@ function ApplyForm({ role, roleNonce }) {
 export default function CareersPage() {
   const { t } = useLang();
   const v = t.v3.cr;
+  const jobs = useJobs();
   const [pick, setPick] = useState({ role: null, nonce: 0 });
-  const apply = (i) => {
-    setPick((p) => ({ role: i, nonce: p.nonce + 1 }));
+  const apply = (id) => {
+    setPick((p) => ({ role: id, nonce: p.nonce + 1 }));
     document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   return (
@@ -301,11 +307,11 @@ export default function CareersPage() {
         <a className="btn btn-line" href="#apply">{v.cv}</a>
       </PageHero>
       <Why />
-      <Roles onApply={apply} />
+      <Roles jobs={jobs} onApply={apply} />
       <Steps />
       <Sheet id="apply" note={v.form.note}>
         <Head eyebrow={v.form.eyebrow} title={v.form.title} />
-        <ApplyForm role={pick.role} roleNonce={pick.nonce} />
+        <ApplyForm jobs={jobs} role={pick.role} roleNonce={pick.nonce} />
       </Sheet>
     </div>
   );

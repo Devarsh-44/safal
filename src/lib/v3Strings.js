@@ -45,7 +45,7 @@ export const v3Strings = {
     campus: {
       note: 'p. 5', eyebrow: 'Campus', title: 'Everything a school day needs',
       items: [
-        ['Library', 'A quiet reading room and lending library for every standard.'],
+        ['Learning by doing', 'Hands-on activities and play-based learning in every class.'],
         ['Labs and robotics', 'Science and computer labs where children learn by building.'],
         ['Smart classrooms', 'Digital boards in every classroom.'],
         ['Yoga and sports', 'Open grounds for yoga, games and the annual sports day.'],
@@ -127,7 +127,7 @@ export const v3Strings = {
       end: { done: 'You made it!', title: 'Now see it for real', body: 'Walk the campus with your child, meet the teachers, and ask us anything.', cta: 'Book a campus visit', call: 'Call the desk' },
       more: { note: 'also here', eyebrow: 'Also on campus', title: 'The things that make every day easier',
         items: [['Hostel', 'Residential facility for students.'], ['Transport', 'School bus routes across the city.'], ['Canteen', 'Meals and snacks on campus.'], ['Health check-ups', 'Regular health check-ups for students.'], ['Parenting', 'Parent sessions and regular parent–teacher meets.'], ['Field trips', 'Learning trips beyond the classroom.']] },
-      stops: [['Arrival', 'Our building in Sector 22, Gandhinagar, home to Std 1 to 12.'], ['Morning assembly', 'The whole school gathers on the ground to start the day together.'], ['Classrooms', 'Bright classrooms with digital boards for every standard.'], ['Labs and robotics', 'Science and computer labs where children learn by building.'], ['Library', 'A quiet reading room and a lending library.'], ['Yoga and sports', 'Open grounds for yoga, games and the annual sports day.']],
+      stops: [['Arrival', 'Our building in Sector 22, Gandhinagar, home to Std 1 to 12.'], ['Morning assembly', 'The whole school gathers on the ground to start the day together.'], ['Classrooms', 'Bright classrooms with digital boards for every standard.'], ['Labs and robotics', 'Science and computer labs where children learn by building.'], ['Learning by doing', 'Activity rooms where children learn with their hands as well as their books.'], ['Yoga and sports', 'Open grounds for yoga, games and the annual sports day.']],
     },
     lp: {
       note: 'p. 5', crumb: 'Life at Safal', eyebrow: 'Beyond the timetable', a: 'Moments that make a school a', mark: 'second home', b: '',
@@ -136,7 +136,7 @@ export const v3Strings = {
       wall: { note: 'the scrapbook', eyebrow: 'Scrapbook', title: 'Pinned up by our students', hint: 'drag the photos around!', shuffle: 'Shuffle', stamp: 'Well done!',
         filters: [['all', 'Everything'], ['sports', 'Sports'], ['culture', 'Culture'], ['clubs', 'Clubs'], ['trips', 'Trips']],
         open: (c) => `Open photo: ${c}`, close: 'Close', prev: 'Previous photo', next: 'Next photo', sample: 'sample photo',
-        caps: ['Our sports team', 'Navratri garba', 'First day smiles', 'Art and craft', 'Yoga Day', 'Field trip', 'Flower rangoli', 'Games at break time', 'Robotics and AI from Std 1'] },
+        caps: ['Kabaddi on our ground', 'Navratri garba', 'First day smiles', 'Art and craft', 'Yoga Day', 'Field trip', 'Flower rangoli', 'Games at break time', 'Robotics and AI from Std 1'] },
       clubs: { note: 'after class', eyebrow: 'Clubs and activities', title: 'Something for every kind of child', confirm: 'Active campus co-curricular clubs',
         items: [['Robotics and AI', 'Build, code and test real machines from Std 1.'], ['Yoga', 'Calm minds and strong bodies, every week.'], ['Sports', 'Games, athletics and the annual sports day.'], ['Music and dance', 'Garba, folk dance and the school band.'], ['Art and craft', 'Painting, clay and festival decorations.'], ['Spell Bee', 'Spelling and stage confidence at an international level.'], ['Cambridge English', 'Young Learners English assessments.'], ['Cyber safety', 'Staying safe and smart online.']] },
       board: { note: 'notice board', eyebrow: 'News and events', title: "What's happening at Safal", empty: 'No notices yet. Check back soon.', loading: 'Loading notices…', watch: 'Watch' },
@@ -178,7 +178,7 @@ export const v3Strings = {
       why: { note: 'why Safal', eyebrow: 'Why teach here', title: 'A good place to do your best work', confirm: 'Faculty culture & benefits',
         items: [['Grow every year', 'Workshops and training through the Vidya Bharati network.'], ['Modern classrooms', 'Digital boards, labs and robotics kits to teach with.'], ['A school that cares', 'Respect for teachers, and a team that has your back.'], ['Close to home', 'Campuses in Gandhinagar and Ahmedabad.']] },
       roles: { note: 'notice board', eyebrow: 'Open roles', title: 'Who we are looking for', all: 'All', teaching: 'Teaching', staff: 'Non-teaching', campusAll: 'Both campuses',
-        apply: 'Apply for this role', fulltime: 'Full-time', sample: 'Roles we often hire for. Send your CV and we will be in touch.', empty: 'No roles match. Try another filter, or send your CV anyway.',
+        apply: 'Apply for this role', fulltime: 'Full-time', sample: 'Roles we often hire for. Send your CV and we will be in touch.', empty: 'No roles match. Try another filter, or send your CV anyway.', none: 'No openings are listed right now. Send your CV below and we will keep it on file.',
         items: [['Mathematics teacher', 'Std 9–10', 'English medium', 'Board-level maths, taught with a love of problem solving.'], ['Science teacher (Physics)', 'Std 11–12', 'Gujarati medium', 'Physics explained through experiments.'], ['Primary teacher', 'Std 1–5', 'English medium', 'The joy of teaching reading, numbers and play.'], ['Robotics and computer teacher', 'Std 1–8', 'Both media', 'Help children learn by building and coding.'], ['Sports and yoga coach', 'All standards', 'Both media', 'Daily games, yoga and the annual sports day.'], ['Front office assistant', 'Admissions desk', 'Gujarati, English, Hindi', 'Welcoming parents, phones and admission enquiries.']] },
       steps: { note: 'how it works', eyebrow: 'Hiring steps', title: 'From your CV to your first class',
         items: [['Apply online', 'Send the form below with your CV.'], ['Phone call', 'We call shortlisted candidates for a short chat.'], ['Demo lesson', 'Teach a short lesson so we can see you in a classroom.'], ['Welcome', 'Get your offer and meet your new team.']] },
@@ -237,7 +237,7 @@ export const v3Strings = {
     campus: {
       note: 'પાન 5', eyebrow: 'કેમ્પસ', title: 'શાળાના દિવસ માટે જોઈએ તે બધું',
       items: [
-        ['પુસ્તકાલય', 'દરેક ધોરણ માટે શાંત વાંચનખંડ અને પુસ્તકો.'],
+        ['કરીને શીખવું', 'દરેક વર્ગમાં હાથોહાથ પ્રવૃત્તિઓ અને રમત દ્વારા શિક્ષણ.'],
         ['લેબ અને રોબોટિક્સ', 'વિજ્ઞાન અને કમ્પ્યુટર લેબ, જ્યાં બાળકો બનાવીને શીખે છે.'],
         ['સ્માર્ટ વર્ગખંડ', 'દરેક વર્ગમાં ડિજિટલ બોર્ડ.'],
         ['યોગ અને રમતગમત', 'યોગ, રમતો અને વાર્ષિક રમતોત્સવ માટે ખુલ્લાં મેદાન.'],
@@ -319,7 +319,7 @@ export const v3Strings = {
       end: { done: 'પહોંચી ગયા!', title: 'હવે રૂબરૂ જુઓ', body: 'તમારા બાળક સાથે કેમ્પસમાં ફરો, શિક્ષકોને મળો અને કંઈ પણ પૂછો.', cta: 'શાળાની મુલાકાત ગોઠવો', call: 'પ્રવેશ કાર્યાલયને ફોન કરો' },
       more: { note: 'આ પણ છે', eyebrow: 'કેમ્પસ પર બીજું', title: 'રોજિંદો દિવસ સરળ બનાવતી સુવિધાઓ',
         items: [['છાત્રાલય', 'વિદ્યાર્થીઓ માટે રહેવાની સુવિધા.'], ['પરિવહન', 'શહેરભરમાં સ્કૂલ બસના રૂટ.'], ['કેન્ટીન', 'કેમ્પસ પર ભોજન અને નાસ્તો.'], ['આરોગ્ય તપાસ', 'વિદ્યાર્થીઓની નિયમિત આરોગ્ય તપાસ.'], ['પેરેન્ટિંગ', 'વાલી સત્રો અને નિયમિત વાલી–શિક્ષક મીટિંગ.'], ['પ્રવાસ', 'વર્ગખંડની બહાર શીખવાના પ્રવાસ.']] },
-      stops: [['આગમન', 'સેક્ટર 22, ગાંધીનગરમાં અમારું મકાન, ધોરણ 1 થી 12 નું ઘર.'], ['સવારની સભા', 'આખી શાળા મેદાન પર ભેગી થઈને દિવસની શરૂઆત કરે છે.'], ['વર્ગખંડ', 'દરેક ધોરણ માટે ડિજિટલ બોર્ડવાળા ઉજાસભર્યા વર્ગખંડ.'], ['લેબ અને રોબોટિક્સ', 'વિજ્ઞાન અને કમ્પ્યુટર લેબ, જ્યાં બાળકો બનાવીને શીખે છે.'], ['પુસ્તકાલય', 'શાંત વાંચનખંડ અને પુસ્તકો ઘરે લઈ જવાની સુવિધા.'], ['યોગ અને રમતગમત', 'યોગ, રમતો અને વાર્ષિક રમતોત્સવ માટે ખુલ્લાં મેદાન.']],
+      stops: [['આગમન', 'સેક્ટર 22, ગાંધીનગરમાં અમારું મકાન, ધોરણ 1 થી 12 નું ઘર.'], ['સવારની સભા', 'આખી શાળા મેદાન પર ભેગી થઈને દિવસની શરૂઆત કરે છે.'], ['વર્ગખંડ', 'દરેક ધોરણ માટે ડિજિટલ બોર્ડવાળા ઉજાસભર્યા વર્ગખંડ.'], ['લેબ અને રોબોટિક્સ', 'વિજ્ઞાન અને કમ્પ્યુટર લેબ, જ્યાં બાળકો બનાવીને શીખે છે.'], ['કરીને શીખવું', 'પ્રવૃત્તિ ખંડો, જ્યાં બાળકો પુસ્તકો સાથે હાથથી પણ શીખે છે.'], ['યોગ અને રમતગમત', 'યોગ, રમતો અને વાર્ષિક રમતોત્સવ માટે ખુલ્લાં મેદાન.']],
     },
     lp: {
       note: 'પાન 5', crumb: 'સફળમાં જીવન', eyebrow: 'સમયપત્રકની બહાર', a: 'શાળાને બીજું', mark: 'ઘર', b: 'બનાવતી પળો',
@@ -328,7 +328,7 @@ export const v3Strings = {
       wall: { note: 'સ્ક્રેપબુક', eyebrow: 'સ્ક્રેપબુક', title: 'અમારા વિદ્યાર્થીઓએ ચોંટાડેલી યાદો', hint: 'ફોટા ખસેડી જુઓ!', shuffle: 'ફેરવો', stamp: 'શાબાશ!',
         filters: [['all', 'બધું'], ['sports', 'રમતગમત'], ['culture', 'સંસ્કૃતિ'], ['clubs', 'ક્લબ'], ['trips', 'પ્રવાસ']],
         open: (c) => `ફોટો ખોલો: ${c}`, close: 'બંધ કરો', prev: 'પાછલો ફોટો', next: 'આગલો ફોટો', sample: 'નમૂનાનો ફોટો',
-        caps: ['અમારી રમત ટીમ', 'નવરાત્રિના ગરબા', 'પહેલા દિવસનું સ્મિત', 'કળા અને હસ્તકલા', 'યોગ દિવસ', 'શૈક્ષણિક પ્રવાસ', 'ફૂલોની રંગોળી', 'રિસેસમાં રમત', 'ધોરણ 1 થી રોબોટિક્સ અને AI'] },
+        caps: ['અમારા મેદાન પર કબડ્ડી', 'નવરાત્રિના ગરબા', 'પહેલા દિવસનું સ્મિત', 'કળા અને હસ્તકલા', 'યોગ દિવસ', 'શૈક્ષણિક પ્રવાસ', 'ફૂલોની રંગોળી', 'રિસેસમાં રમત', 'ધોરણ 1 થી રોબોટિક્સ અને AI'] },
       clubs: { note: 'વર્ગ પછી', eyebrow: 'ક્લબ અને પ્રવૃત્તિઓ', title: 'દરેક બાળક માટે કંઈક', confirm: 'કેમ્પસ ક્લબ અને પ્રવૃત્તિઓ',
         items: [['રોબોટિક્સ અને AI', 'ધોરણ 1 થી સાચાં મશીન બનાવો, કોડ કરો અને ચલાવો.'], ['યોગ', 'દર અઠવાડિયે શાંત મન અને મજબૂત શરીર.'], ['રમતગમત', 'રમતો, એથ્લેટિક્સ અને વાર્ષિક રમતોત્સવ.'], ['સંગીત અને નૃત્ય', 'ગરબા, લોકનૃત્ય અને શાળાનું બેન્ડ.'], ['કળા અને હસ્તકલા', 'ચિત્ર, માટીકામ અને તહેવારની સજાવટ.'], ['Spell Bee', 'આંતરરાષ્ટ્રીય સ્તરે સ્પેલિંગ અને મંચનો આત્મવિશ્વાસ.'], ['Cambridge English', 'Young Learners અંગ્રેજી પરીક્ષાઓ.'], ['સાયબર સુરક્ષા', 'ઓનલાઇન સુરક્ષિત અને સમજદાર રહેવું.']] },
       board: { note: 'સૂચના પાટિયું', eyebrow: 'સમાચાર અને કાર્યક્રમો', title: 'સફળમાં શું ચાલે છે', empty: 'હજી કોઈ સૂચના નથી. થોડા સમયમાં ફરી જુઓ.', loading: 'સૂચનાઓ લોડ થાય છે…', watch: 'જુઓ' },
@@ -370,7 +370,7 @@ export const v3Strings = {
       why: { note: 'સફળ કેમ', eyebrow: 'અહીં કેમ ભણાવવું', title: 'તમારું શ્રેષ્ઠ કામ કરવાની સારી જગ્યા', confirm: 'શિક્ષક વાતાવરણ અને લાભો',
         items: [['દર વર્ષે વિકાસ', 'વિદ્યાભારતી પરિવાર દ્વારા વર્કશોપ અને તાલીમ.'], ['આધુનિક વર્ગખંડ', 'ભણાવવા માટે ડિજિટલ બોર્ડ, લેબ અને રોબોટિક્સ કિટ.'], ['કાળજી રાખતી શાળા', 'શિક્ષકો માટે આદર, અને સાથ આપતી ટીમ.'], ['ઘરની નજીક', 'ગાંધીનગર અને અમદાવાદમાં કેમ્પસ.']] },
       roles: { note: 'સૂચના પાટિયું', eyebrow: 'ખાલી જગ્યાઓ', title: 'અમે કોને શોધીએ છીએ', all: 'બધી', teaching: 'શૈક્ષણિક', staff: 'બિન-શૈક્ષણિક', campusAll: 'બંને કેમ્પસ',
-        apply: 'આ જગ્યા માટે અરજી કરો', fulltime: 'પૂર્ણ સમય', sample: 'અમે વારંવાર ભરતી કરીએ છીએ તે જગ્યાઓ. તમારો CV મોકલો, અમે સંપર્ક કરીશું.', empty: 'કોઈ જગ્યા મળી નહીં. બીજું ફિલ્ટર અજમાવો, અથવા CV મોકલો.',
+        apply: 'આ જગ્યા માટે અરજી કરો', fulltime: 'પૂર્ણ સમય', sample: 'અમે વારંવાર ભરતી કરીએ છીએ તે જગ્યાઓ. તમારો CV મોકલો, અમે સંપર્ક કરીશું.', empty: 'કોઈ જગ્યા મળી નહીં. બીજું ફિલ્ટર અજમાવો, અથવા CV મોકલો.', none: 'હાલમાં કોઈ જગ્યા ખાલી નથી. નીચે તમારો CV મોકલો, અમે તેને સાચવી રાખીશું.',
         items: [['ગણિત શિક્ષક', 'ધોરણ 9–10', 'અંગ્રેજી માધ્યમ', 'સમસ્યા ઉકેલવાના શોખ સાથે બોર્ડ સ્તરનું ગણિત.'], ['વિજ્ઞાન શિક્ષક (ભૌતિકશાસ્ત્ર)', 'ધોરણ 11–12', 'ગુજરાતી માધ્યમ', 'પ્રયોગો દ્વારા ભૌતિકશાસ્ત્ર સમજાવતા શિક્ષક.'], ['પ્રાથમિક શિક્ષક', 'ધોરણ 1–5', 'અંગ્રેજી માધ્યમ', 'વાંચન, અંકો અને રમત દ્વારા શીખવવાનો આનંદ.'], ['રોબોટિક્સ અને કમ્પ્યુટર શિક્ષક', 'ધોરણ 1–8', 'બંને માધ્યમ', 'બાળકોને બનાવીને અને કોડ કરીને શીખવો.'], ['રમતગમત અને યોગ કોચ', 'બધાં ધોરણ', 'બંને માધ્યમ', 'દરરોજની રમતો, યોગ અને વાર્ષિક રમતોત્સવ.'], ['ફ્રન્ટ ઓફિસ સહાયક', 'પ્રવેશ કાર્યાલય', 'ગુજરાતી, અંગ્રેજી, હિન્દી', 'વાલીઓનું સ્વાગત, ફોન અને પ્રવેશ પૂછપરછ.']] },
       steps: { note: 'કેવી રીતે', eyebrow: 'ભરતીનાં પગલાં', title: 'તમારા CV થી પહેલા વર્ગ સુધી',
         items: [['ઓનલાઇન અરજી', 'નીચેનું ફોર્મ CV સાથે મોકલો.'], ['ફોન કોલ', 'પસંદ થયેલા ઉમેદવારોને ટૂંકી વાત માટે ફોન કરીએ છીએ.'], ['ડેમો લેસન', 'વર્ગમાં તમને જોઈ શકીએ એ માટે નાનો પાઠ ભણાવો.'], ['સ્વાગત', 'ઓફર મેળવો અને તમારી નવી ટીમને મળો.']] },
@@ -429,7 +429,7 @@ export const v3Strings = {
     campus: {
       note: 'पृ. 5', eyebrow: 'कैंपस', title: 'स्कूल के दिन के लिए ज़रूरी हर चीज़',
       items: [
-        ['पुस्तकालय', 'हर कक्षा के लिए शांत वाचनालय और किताबें।'],
+        ['करके सीखना', 'हर कक्षा में हाथों से की जाने वाली गतिविधियाँ और खेल-खेल में पढ़ाई।'],
         ['लैब और रोबोटिक्स', 'विज्ञान और कंप्यूटर लैब, जहाँ बच्चे बनाकर सीखते हैं।'],
         ['स्मार्ट कक्षाएँ', 'हर कक्षा में डिजिटल बोर्ड।'],
         ['योग और खेल', 'योग, खेल और वार्षिक खेल दिवस के लिए खुले मैदान।'],
@@ -511,7 +511,7 @@ export const v3Strings = {
       end: { done: 'पहुँच गए!', title: 'अब खुद आकर देखें', body: 'अपने बच्चे के साथ कैंपस घूमिए, शिक्षकों से मिलिए और जो चाहें पूछिए।', cta: 'कैंपस विज़िट बुक करें', call: 'प्रवेश कार्यालय को फ़ोन करें' },
       more: { note: 'यह भी', eyebrow: 'कैंपस पर और भी', title: 'हर दिन आसान बनाने वाली सुविधाएँ',
         items: [['छात्रावास', 'विद्यार्थियों के लिए आवासीय सुविधा।'], ['परिवहन', 'शहर भर में स्कूल बस के रूट।'], ['कैंटीन', 'कैंपस पर भोजन और नाश्ता।'], ['स्वास्थ्य जाँच', 'विद्यार्थियों की नियमित स्वास्थ्य जाँच।'], ['पेरेंटिंग', 'अभिभावक सत्र और नियमित अभिभावक–शिक्षक बैठक।'], ['शैक्षिक यात्रा', 'कक्षा से बाहर सीखने की यात्राएँ।']] },
-      stops: [['आगमन', 'सेक्टर 22, गांधीनगर में हमारा भवन, कक्षा 1 से 12 का घर।'], ['सुबह की सभा', 'पूरा स्कूल मैदान पर इकट्ठा होकर दिन की शुरुआत करता है।'], ['कक्षाएँ', 'हर कक्षा के लिए डिजिटल बोर्ड वाली रोशन कक्षाएँ।'], ['लैब और रोबोटिक्स', 'विज्ञान और कंप्यूटर लैब, जहाँ बच्चे बनाकर सीखते हैं।'], ['पुस्तकालय', 'शांत पठन-कक्ष और किताबें घर ले जाने की सुविधा।'], ['योग और खेल', 'योग, खेल और वार्षिक खेल दिवस के लिए खुले मैदान।']],
+      stops: [['आगमन', 'सेक्टर 22, गांधीनगर में हमारा भवन, कक्षा 1 से 12 का घर।'], ['सुबह की सभा', 'पूरा स्कूल मैदान पर इकट्ठा होकर दिन की शुरुआत करता है।'], ['कक्षाएँ', 'हर कक्षा के लिए डिजिटल बोर्ड वाली रोशन कक्षाएँ।'], ['लैब और रोबोटिक्स', 'विज्ञान और कंप्यूटर लैब, जहाँ बच्चे बनाकर सीखते हैं।'], ['करके सीखना', 'गतिविधि कक्ष, जहाँ बच्चे किताबों के साथ हाथों से भी सीखते हैं।'], ['योग और खेल', 'योग, खेल और वार्षिक खेल दिवस के लिए खुले मैदान।']],
     },
     lp: {
       note: 'पृ. 5', crumb: 'सफल में जीवन', eyebrow: 'समय-सारणी से आगे', a: 'स्कूल को दूसरा', mark: 'घर', b: 'बनाने वाले पल',
@@ -520,7 +520,7 @@ export const v3Strings = {
       wall: { note: 'स्क्रैपबुक', eyebrow: 'स्क्रैपबुक', title: 'हमारे विद्यार्थियों की चिपकाई यादें', hint: 'फ़ोटो खिसकाकर देखें!', shuffle: 'फेरें', stamp: 'शाबाश!',
         filters: [['all', 'सब'], ['sports', 'खेल'], ['culture', 'संस्कृति'], ['clubs', 'क्लब'], ['trips', 'यात्राएँ']],
         open: (c) => `फ़ोटो खोलें: ${c}`, close: 'बंद करें', prev: 'पिछली फ़ोटो', next: 'अगली फ़ोटो', sample: 'नमूना फ़ोटो',
-        caps: ['हमारी खेल टीम', 'नवरात्रि गरबा', 'पहले दिन की मुस्कान', 'कला और शिल्प', 'योग दिवस', 'शैक्षणिक यात्रा', 'फूलों की रंगोली', 'रिसेस में खेल', 'कक्षा 1 से रोबोटिक्स और AI'] },
+        caps: ['हमारे मैदान पर कबड्डी', 'नवरात्रि गरबा', 'पहले दिन की मुस्कान', 'कला और शिल्प', 'योग दिवस', 'शैक्षणिक यात्रा', 'फूलों की रंगोली', 'रिसेस में खेल', 'कक्षा 1 से रोबोटिक्स और AI'] },
       clubs: { note: 'कक्षा के बाद', eyebrow: 'क्लब और गतिविधियाँ', title: 'हर बच्चे के लिए कुछ न कुछ', confirm: 'कैंपस क्लब और पाठ्येतर गतिविधियाँ',
         items: [['रोबोटिक्स और AI', 'कक्षा 1 से असली मशीनें बनाएँ, कोड करें और चलाएँ।'], ['योग', 'हर हफ़्ते शांत मन और मज़बूत शरीर।'], ['खेल', 'खेल, एथलेटिक्स और वार्षिक खेल दिवस।'], ['संगीत और नृत्य', 'गरबा, लोकनृत्य और स्कूल बैंड।'], ['कला और शिल्प', 'चित्रकारी, मिट्टी का काम और त्योहार की सजावट।'], ['Spell Bee', 'अंतरराष्ट्रीय स्तर पर स्पेलिंग और मंच का आत्मविश्वास।'], ['Cambridge English', 'Young Learners अंग्रेज़ी परीक्षाएँ।'], ['साइबर सुरक्षा', 'ऑनलाइन सुरक्षित और समझदार रहना।']] },
       board: { note: 'सूचना पट', eyebrow: 'समाचार और कार्यक्रम', title: 'सफल में क्या चल रहा है', empty: 'अभी कोई सूचना नहीं। जल्द फिर देखें।', loading: 'सूचनाएँ लोड हो रही हैं…', watch: 'देखें' },
@@ -562,7 +562,7 @@ export const v3Strings = {
       why: { note: 'सफल क्यों', eyebrow: 'यहाँ क्यों पढ़ाएँ', title: 'अपना सबसे अच्छा काम करने की अच्छी जगह', confirm: 'शिक्षक वातावरण और लाभ',
         items: [['हर साल विकास', 'विद्याभारती परिवार के ज़रिए वर्कशॉप और प्रशिक्षण।'], ['आधुनिक कक्षाएँ', 'पढ़ाने के लिए डिजिटल बोर्ड, लैब और रोबोटिक्स किट।'], ['परवाह करने वाला स्कूल', 'शिक्षकों का सम्मान, और साथ देने वाली टीम।'], ['घर के पास', 'गांधीनगर और अहमदाबाद में कैंपस।']] },
       roles: { note: 'सूचना पट', eyebrow: 'खाली पद', title: 'हम किसे ढूँढ रहे हैं', all: 'सभी', teaching: 'शैक्षणिक', staff: 'गैर-शैक्षणिक', campusAll: 'दोनों कैंपस',
-        apply: 'इस पद के लिए आवेदन करें', fulltime: 'पूर्णकालिक', sample: 'जिन पदों के लिए हम अक्सर भर्ती करते हैं। अपना CV भेजें, हम संपर्क करेंगे।', empty: 'कोई पद नहीं मिला। दूसरा फ़िल्टर आज़माएँ, या अपना CV भेजें।',
+        apply: 'इस पद के लिए आवेदन करें', fulltime: 'पूर्णकालिक', sample: 'जिन पदों के लिए हम अक्सर भर्ती करते हैं। अपना CV भेजें, हम संपर्क करेंगे।', empty: 'कोई पद नहीं मिला। दूसरा फ़िल्टर आज़माएँ, या अपना CV भेजें।', none: 'अभी कोई रिक्ति सूचीबद्ध नहीं है। नीचे अपना CV भेजें, हम उसे सहेजकर रखेंगे।',
         items: [['गणित शिक्षक', 'कक्षा 9–10', 'अंग्रेज़ी माध्यम', 'समस्याएँ सुलझाने के शौक़ के साथ बोर्ड स्तर का गणित।'], ['विज्ञान शिक्षक (भौतिकी)', 'कक्षा 11–12', 'गुजराती माध्यम', 'प्रयोगों से भौतिकी समझाने वाले शिक्षक।'], ['प्राथमिक शिक्षक', 'कक्षा 1–5', 'अंग्रेज़ी माध्यम', 'पढ़ना, अंक और खेल के ज़रिए सिखाने का आनंद।'], ['रोबोटिक्स और कंप्यूटर शिक्षक', 'कक्षा 1–8', 'दोनों माध्यम', 'बच्चों को बनाकर और कोड करके सिखाइए।'], ['खेल और योग कोच', 'सभी कक्षाएँ', 'दोनों माध्यम', 'रोज़ के खेल, योग और वार्षिक खेल दिवस।'], ['फ़्रंट ऑफ़िस सहायक', 'प्रवेश कार्यालय', 'गुजराती, अंग्रेज़ी, हिंदी', 'अभिभावकों का स्वागत, फ़ोन और प्रवेश पूछताछ।']] },
       steps: { note: 'कैसे होता है', eyebrow: 'भर्ती के चरण', title: 'आपके CV से पहली कक्षा तक',
         items: [['ऑनलाइन आवेदन', 'नीचे का फ़ॉर्म CV के साथ भेजें।'], ['फ़ोन कॉल', 'चुने गए उम्मीदवारों को छोटी बातचीत के लिए कॉल करते हैं।'], ['डेमो पाठ', 'एक छोटा पाठ पढ़ाइए ताकि हम आपको कक्षा में देख सकें।'], ['स्वागत', 'ऑफ़र पाइए और अपनी नई टीम से मिलिए।']] },

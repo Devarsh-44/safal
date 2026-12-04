@@ -56,7 +56,6 @@ export const stages = [
 export const academicLinks = ['Syllabus', 'Child Assessment', 'Academic Regulations', 'Examination Schedule', 'Evaluation System', 'Academic Planner'];
 
 export const facilities = [
-  { icon: 'book', name: 'Library', gu: 'પુસ્તકાલય', hi: 'पुस्तकालय', img: '/images/live/library.webp', desc: 'A quiet reading room and lending library for every standard.' },
   { icon: 'flask', name: 'Education Lab', gu: 'શૈક્ષણિક લેબ', hi: 'शैक्षणिक लैब', img: '/images/live/Eduation-lab.webp', desc: 'Hands-on science and activity-based learning.' },
   { icon: 'board', name: 'Digital Board', gu: 'ડિજિટલ બોર્ડ', hi: 'डिजिटल बोर्ड', img: '/images/live/blackboard.webp', desc: 'Smart classrooms with digital boards.' },
   { icon: 'bed', name: 'Hostel', gu: 'છાત્રાલય', hi: 'छात्रावास', img: '/images/live/hostel.webp', desc: 'Residential facility for students.' },

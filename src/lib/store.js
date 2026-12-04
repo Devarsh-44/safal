@@ -7,6 +7,7 @@
  */
 import { supabase, isLive } from './supabase';
 import { seedNews } from './content';
+import { v3Strings } from './v3Strings';
 
 export { isLive };
 
@@ -105,7 +106,76 @@ export async function deleteNews(id) {
   if (error) throw error;
 }
 
+/** Uploads a notice photo to the public `news-images` bucket and returns its public URL. */
+export async function uploadNewsImage(file) {
+  if (!file) return null;
+  if (!isLive) return URL.createObjectURL(file);
+  const path = `${Date.now()}-${file.name.replace(/[^w.-]+/g, '_')}`;
+  const { error } = await supabase.storage.from('news-images').upload(path, file, { contentType: file.type });
+  if (error) throw error;
+  return supabase.storage.from('news-images').getPublicUrl(path).data.publicUrl;
+}
+
+/* ---------- Open roles (Careers) ---------- */
+
+const JOB_META = [['gandhinagar', 'teaching'], ['gandhinagar', 'teaching'], ['ahmedabad', 'teaching'], ['gandhinagar', 'teaching'], ['gandhinagar', 'teaching'], ['gandhinagar', 'staff']];
+function demoJobs() {
+  let rows = LS.get('jobs', null);
+  if (!rows) {
+    const { en, gu, hi } = v3Strings;
+    rows = en.cr.roles.items.map((r, i) => {
+      const g = gu.cr.roles.items[i], h = hi.cr.roles.items[i];
+      return { id: uid(), created_at: now(), title: r[0], title_gu: g[0], title_hi: h[0], level: r[1], level_gu: g[1], level_hi: h[1], medium: r[2], medium_gu: g[2], medium_hi: h[2], body: r[3], body_gu: g[3], body_hi: h[3], campus: JOB_META[i][0], type: JOB_META[i][1], sort: i + 1, published: true };
+    });
+    LS.set('jobs', rows);
+  }
+  return rows;
+}
+
+export async function listJobs({ includeDrafts = false } = {}) {
+  if (!isLive) {
+    const rows = [...demoJobs()].sort((a, b) => a.sort - b.sort);
+    return includeDrafts ? rows : rows.filter((r) => r.published);
+  }
+  let q = supabase.from('jobs').select('*').order('sort').order('created_at');
+  if (!includeDrafts) q = q.eq('published', true);
+  const { data, error } = await q;
+  if (error) throw error;
+  return data;
+}
+export async function createJob(job) { if (!isLive) { demoJobs(); return demoInsert('jobs', job); } return insert('jobs', job); }
+export async function updateJob(id, patch) { return updateRow('jobs', id, patch); }
+export async function deleteJob(id) { return deleteRow('jobs', id); }
+
 /* ---------- Admin (staff only) ---------- */
+
+export async function deleteRow(table, id) {
+  if (!isLive) return demoDelete(table, id);
+  const { error } = await supabase.from(table).delete().eq('id', id);
+  if (error) throw error;
+}
+
+/** The signed-in user's role: 'principal' | 'office' | 'teacher', or null for a login with no access. */
+export async function getMyRole(user) {
+  if (!isLive) return 'principal';
+  if (!user) return null;
+  const { data } = await supabase.from('staff').select('role, active').eq('user_id', user.id).maybeSingle();
+  return data?.active ? data.role : null;
+}
+
+/** Calls the principal-only staff API with the signed-in user's token. */
+export async function staffApi(method, body) {
+  if (!isLive) throw new Error('Staff accounts need the live database.');
+  const { data } = await supabase.auth.getSession();
+  const res = await fetch('/api/admin/staff', {
+    method,
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (data.session?.access_token || '') },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const d = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(d.error || 'Something went wrong.');
+  return d;
+}
 
 export async function listTable(table) {
   if (!isLive) return demoList(table);

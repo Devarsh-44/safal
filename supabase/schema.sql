@@ -1,5 +1,7 @@
 -- Safal Vidyalaya — Supabase schema
 -- Run once in Supabase → SQL Editor → New query → paste → Run.
+-- Then run migrations/002_roles_jobs_uploads.sql, which adds staff roles (principal, office, teacher),
+-- the Careers open-roles table, notice photos and the role-based access rules.
 
 -- ========== Tables ==========
 create table if not exists public.enquiries (
@@ -62,7 +64,7 @@ create table if not exists public.news (
 
 -- ========== Row Level Security ==========
 -- Visitors (anon) can only INSERT form submissions and READ published news.
--- Signed-in staff (authenticated) can read and update everything.
+-- What signed-in staff can do depends on their role: see migrations/002_roles_jobs_uploads.sql.
 alter table public.enquiries   enable row level security;
 alter table public.messages    enable row level security;
 alter table public.applications enable row level security;
@@ -80,17 +82,9 @@ create policy "public can submit applications"  on public.applications for inser
 drop policy if exists "public can read published news"  on public.news;
 create policy "public can read published news"  on public.news         for select to anon using (published = true);
 
-drop policy if exists "staff full access enquiries"    on public.enquiries;
-create policy "staff full access enquiries"    on public.enquiries    for all to authenticated using (true) with check (true);
 
-drop policy if exists "staff full access messages"     on public.messages;
-create policy "staff full access messages"     on public.messages     for all to authenticated using (true) with check (true);
 
-drop policy if exists "staff full access applications" on public.applications;
-create policy "staff full access applications" on public.applications for all to authenticated using (true) with check (true);
 
-drop policy if exists "staff full access news"         on public.news;
-create policy "staff full access news"         on public.news         for all to authenticated using (true) with check (true);
 
 -- ========== Storage (uploads) ==========
 insert into storage.buckets (id, name, public) values ('admission-docs', 'admission-docs', false) on conflict do nothing;
@@ -102,8 +96,7 @@ create policy "public can upload admission docs" on storage.objects for insert t
 drop policy if exists "public can upload resumes"        on storage.objects;
 create policy "public can upload resumes"        on storage.objects for insert to anon, authenticated with check (bucket_id = 'resumes');
 
-drop policy if exists "staff can read uploads"           on storage.objects;
-create policy "staff can read uploads"           on storage.objects for select to authenticated using (bucket_id in ('admission-docs', 'resumes'));
+-- Who can open uploads is set by role in migrations/002_roles_jobs_uploads.sql.
 
 -- ========== Seed news ==========
 insert into public.news (title, tag, type, date, body) values
@@ -112,5 +105,6 @@ insert into public.news (title, tag, type, date, body) values
   ('Cambridge English Language Assessment — YLE exams', 'Assessment', 'photo', '2026-08-28', 'Students can register for Cambridge Young Learners English exams.');
 
 -- ========== Staff accounts ==========
--- Create staff logins in Supabase → Authentication → Users → "Add user" (email + password).
--- Then turn OFF public sign-ups: Authentication → Providers → Email → "Allow new users to sign up" = off.
+-- After migration 002, the first login becomes principal; the principal adds everyone else from
+-- the admin panel (Staff accounts). Turn OFF public sign-ups: Authentication → Sign In / Providers →
+-- "Allow new users to sign up" = off.
