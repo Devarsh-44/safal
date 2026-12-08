@@ -704,7 +704,7 @@ html:lang(gu) .v3, html:lang(hi) .v3 { line-height: 1.7; }
 @keyframes v3slideR { from { opacity: 0; transform: translateX(48px) rotate(5deg); } }
 
 /* ---------- about: the principal's letter ---------- */
-.v3 .letter-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: clamp(20px, 3vw, 40px); align-items: start; }
+.v3 .letter-wrap { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 860px; }
 .v3 .letter { max-width: 760px; padding-top: 40px; padding-bottom: 40px; }
 .v3 .letter .hello, .v3 .letter .bye { font: 700 30px/40px var(--f-hand); color: var(--ink); }
 .v3 .letter .para { font-size: 18px; line-height: 40px; color: var(--ink); padding-bottom: 40px; }
@@ -1109,3 +1109,8 @@ html:lang(gu) .v3, html:lang(hi) .v3 { line-height: 1.7; }
 .v3 .g-source { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; font-size: 16px; color: var(--soft); }
 /* The Call card holds two plain phone links; undo the card styling that .reach-cards a would give them. */
 .v3 .reach-cards .val a, .v3 .reach-cards .val a:hover { display: inline; padding: 0; border-radius: 0; background: none; box-shadow: none; transform: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- About: one photo of the whole staff ---------- */
+.v3 .team-photo { margin: 0; padding: 12px 12px 16px; background: #fff; border-radius: 6px; box-shadow: 0 24px 50px -28px rgba(36, 29, 92, .45), 0 2px 6px rgba(36, 29, 92, .08); transform: rotate(-.6deg); max-width: 980px; }
+.v3 .team-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3px; }
+.v3 .team-photo figcaption { margin-top: 12px; text-align: center; font: 700 24px/1.1 var(--f-hand); color: #241D5C; }

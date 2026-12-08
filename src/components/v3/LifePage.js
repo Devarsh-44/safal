@@ -14,15 +14,16 @@ import { Head, useReveal } from './Reveal';
 // One entry per caption in t.v3.lp.wall.caps: the picture, its filter, and where it is first pinned
 // (left and top as % of the wall, tilt in degrees, width as % of the wall).
 const PHOTOS = [
-  { m: media.sports, cat: 'sports', x: 2, y: 5, r: -6, w: 23 },
-  { m: media.culture, cat: 'culture', x: 27, y: 1, r: 4, w: 21 },
-  { m: media.gate, cat: 'culture', x: 52, y: 6, r: -3, w: 20 },
-  { m: media.craft, cat: 'clubs', x: 77, y: 2, r: 6, w: 20 },
-  { m: media.yoga, cat: 'sports', x: 4, y: 50, r: 5, w: 20 },
-  { m: media.trip, cat: 'trips', x: 27, y: 47, r: -4, w: 22 },
-  { m: media.rangoli, cat: 'culture', x: 53, y: 52, r: 3, w: 19 },
-  { m: media.courtyard, cat: 'sports', x: 77, y: 49, r: -6, w: 20 },
-  { m: media.robotics, cat: 'clubs', x: 41, y: 29, r: -2, w: 15 },
+  { m: media.sports, cat: 'sports', x: 1, y: 5, r: -5, w: 18 },
+  { m: media.culture, cat: 'culture', x: 21, y: 1, r: 4, w: 18 },
+  { m: media.gate, cat: 'culture', x: 41, y: 6, r: -3, w: 18 },
+  { m: media.craft, cat: 'clubs', x: 61, y: 2, r: 5, w: 18 },
+  { m: media.yoga, cat: 'sports', x: 2, y: 52, r: 5, w: 18 },
+  { m: media.trip, cat: 'trips', x: 21, y: 49, r: -4, w: 18 },
+  { m: media.rangoli, cat: 'culture', x: 41, y: 53, r: 3, w: 18 },
+  { m: media.courtyard, cat: 'sports', x: 61, y: 50, r: -5, w: 18 },
+  { m: media.robotics, cat: 'clubs', x: 81, y: 52, r: 3, w: 17 },
+  { m: media.computerLab, cat: 'clubs', x: 81, y: 5, r: -4, w: 17 },
 ];
 const TAPES = ['#F7B928', '#4AB3EC', '#34B470', '#EE7A43', '#E0453F'];
 const TINTS = ['#FDE7DA', '#DDF2FC', '#FFF1C9', '#DCF3E6', '#FBE0DF', '#E6E3F7', '#FFE9C2', '#D9F0F7'];

@@ -74,10 +74,6 @@ function Letter() {
           <p className="who"><b>{v.name}</b><span>{v.role}</span></p>
           <p className="confirm">{v.draft}</p>
         </article>
-        <figure className="snap" aria-hidden="true">
-          <span className="ph"><svg viewBox="0 0 80 80"><circle cx="40" cy="30" r="15" /><path d="M12 76 C 14 54, 66 54, 68 76 Z" /></svg></span>
-          <figcaption>{v.photo}</figcaption>
-        </figure>
       </div>
     </Sheet>
   );
@@ -163,15 +159,11 @@ function Team() {
   return (
     <Sheet id="team" note={v.note}>
       <Head eyebrow={v.eyebrow} title={v.title} />
-      <ul className={'team rv-deal' + cls} ref={ref}>
-        {v.items.map(([name, role], i) => (
-          <li key={role} style={{ '--tint': TINTS[i % TINTS.length] }}>
-            <span className="ph" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="30" r="15" /><path d="M12 76 C 14 54, 66 54, 68 76 Z" /></svg><em>{v.soon}</em></span>
-            <h3>{name}</h3>
-            <p>{role}</p>
-          </li>
-        ))}
-      </ul>
+      {/* One photo of the whole staff: the school does not publish individual portraits. */}
+      <figure className={'team-photo rv-rise' + cls} ref={ref}>
+        <img src={media.staff.src} alt={v.caption} width={media.staff.w} height={media.staff.h} loading="lazy" style={{ objectPosition: media.staff.pos }} />
+        <figcaption>{v.caption}</figcaption>
+      </figure>
     </Sheet>
   );
 }

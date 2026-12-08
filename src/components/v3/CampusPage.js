@@ -8,7 +8,7 @@ import Sheet from './Sheet';
 import { Ink } from './Marks';
 
 // One photo per stop, in the order of t.v3.camp.stops.
-const STOPS = [media.campus, media.assembly, media.classroom, media.robotics, media.handsOn, media.yoga];
+const STOPS = [media.campus, media.assembly, media.digitalBoard, media.scienceLab, media.handsOn, media.yoga];
 // Pictures for "Also on campus", as indexes into `facilities`: hostel, transport, canteen, health, parenting, field trips.
 const MORE = [2, 3, 5, 4, 6, 7];
 const MORE_TINTS = ['#FDE7DA', '#DDF2FC', '#FFF1C9', '#DCF3E6', '#FBE0DF', '#E6E3F7'];
