@@ -12,7 +12,8 @@ export const school = {
   // Second office number, the one on the school's Google Maps listing.
   phone2: '+919106490449',
   phone2Display: '+91 91064 90449',
-  whatsapp: process.env.NEXT_PUBLIC_SCHOOL_WHATSAPP || '919316393763',
+  // wa.me links must be digits only (no +, spaces or dashes), whatever is typed into the server setting.
+  whatsapp: (process.env.NEXT_PUBLIC_SCHOOL_WHATSAPP || '919316393763').replace(/\D/g, ''),
   email: 'info@safalvidhyalaya.com',
   // The Gandhinagar campus on Google Maps (CID link), where parents' Google reviews live.
   googleReviews: 'https://maps.google.com/?cid=15418106216857015262',

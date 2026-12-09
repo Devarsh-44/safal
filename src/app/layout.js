@@ -1,11 +1,13 @@
 import './globals.css';
 import { LanguageProvider } from '@/lib/i18n';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata = {
   title: { default: 'Safal Vidyalaya · Creation of life through education', template: '%s · Safal Vidyalaya' },
   description: 'Safal Vidyalaya, Gandhinagar and Ahmedabad. English and Gujarati medium, Std 1 to 12 with Arts, Commerce and Science streams. Admissions open for 2026–27.',
-  metadataBase: new URL('https://www.safalvidhyalaya.com'),
-  openGraph: { title: 'Safal Vidyalaya', description: 'Creation of Life Through Education. Admissions open for 2026–27.', images: ['/images/live/safalvidhyalaya.webp'] },
+  metadataBase: new URL(SITE_URL),
+  // The picture WhatsApp and Facebook show when someone shares a link: the real building.
+  openGraph: { title: 'Safal Vidyalaya', description: 'Creation of Life Through Education. Admissions open for 2026–27.', siteName: 'Safal Vidyalaya', type: 'website', images: [{ url: '/images/live/building-front.jpg', width: 1920, height: 1277, alt: 'The Safal Vidyalaya building in Sector 22, Gandhinagar' }] },
   icons: { icon: '/images/logo.png' },
 };
 

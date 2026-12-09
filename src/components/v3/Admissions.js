@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useLang } from '@/lib/i18n';
 import { school } from '@/lib/content';
 import { createEnquiry } from '@/lib/store';
+import { useHoneypot } from './Honeypot';
 import { validPhone } from '@/lib/validate';
 import Sheet from './Sheet';
 import { Ink, Mark } from './Marks';
@@ -20,6 +21,7 @@ export default function Admissions() {
   const [form, setForm] = useState(blank);
   const [errors, setErrors] = useState({});
   const [state, setState] = useState('idle'); // idle | sending | done | error
+  const hp = useHoneypot();
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
   async function submit(e) {
@@ -31,7 +33,7 @@ export default function Admissions() {
     if (Object.keys(errs).length) return;
     setState('sending');
     try {
-      await createEnquiry({ ...form, source: 'callback', campus: school.campuses[branch].name });
+      if (!hp.isBot()) await createEnquiry({ ...form, source: 'callback', campus: school.campuses[branch].name });
       setState('done');
     } catch {
       setState('error');
@@ -58,7 +60,8 @@ export default function Admissions() {
               <button type="button" className="btn btn-line" onClick={() => { setForm(blank); setState('idle'); }}>{c.another}</button>
             </div>
           ) : (
-            <form onSubmit={submit} noValidate style={{ display: 'grid', gap: 14 }}>
+            <form onSubmit={submit} noValidate style={{ display: 'grid', gap: 14, position: 'relative' }}>
+              {hp.field}
               <h3>{v.formTitle}</h3>
               <label className={'fld' + (errors.parent_name ? ' bad' : '')} htmlFor="v3-name">{c.name}
                 <input id="v3-name" value={form.parent_name} onChange={set('parent_name')} autoComplete="name" placeholder={c.namePh} />

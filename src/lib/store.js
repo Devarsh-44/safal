@@ -22,7 +22,33 @@ const LS = {
 
 const uid = () => (globalThis.crypto?.randomUUID?.() ?? String(Date.now()) + Math.random().toString(16).slice(2));
 const now = () => new Date().toISOString();
-export const makeRef = () => 'SV-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
+/** A short reference a parent can quote on the phone, e.g. SV-2026-K7Q3ZP. Six random characters, so two families never share one. */
+export const makeRef = () => {
+  const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O or 1/I, which are easy to mix up when read aloud
+  const bytes = globalThis.crypto?.getRandomValues?.(new Uint8Array(6)) ?? Array.from({ length: 6 }, () => Math.floor(Math.random() * 256));
+  return 'SV-' + new Date().getFullYear() + '-' + Array.from(bytes, (b) => abc[b % abc.length]).join('');
+};
+
+/** True for a dropped or timed-out connection, as opposed to the database refusing the data. */
+const isNetworkError = (e) => {
+  const m = String(e?.message || e || '').toLowerCase();
+  return e?.name === 'TypeError' || e?.name === 'StorageUnknownError' || /fetch|network|timed? ?out|econnreset|load failed|connection/.test(m) || (Number(e?.status) >= 500);
+};
+
+/**
+ * Runs `fn`, retrying up to two more times if the connection drops (common on mobile data).
+ * Callers make a retry safe: rows carry their own id and files their own path, so retrying
+ * something that did arrive comes back as a duplicate, which counts as success.
+ */
+async function withRetry(fn, isDuplicate) {
+  for (let attempt = 1; ; attempt++) {
+    try { return await fn(); } catch (e) {
+      if (attempt > 1 && isDuplicate?.(e)) return;
+      if (attempt >= 3 || !isNetworkError(e)) throw e;
+      await new Promise((r) => setTimeout(r, 700 * attempt));
+    }
+  }
+}
 
 function demoList(table) { return LS.get(table, []); }
 function demoInsert(table, row) {
@@ -37,12 +63,22 @@ function demoUpdate(table, id, patch) {
 }
 function demoDelete(table, id) { LS.set(table, demoList(table).filter((r) => r.id !== id)); }
 
-async function insert(table, row) {
+/** Longest text each field may hold (matches supabase/migrations/004_input_limits.sql). Longer text is trimmed, never refused. */
+const LIMITS = {
+  parent_name: 120, student_name: 120, name: 120, phone: 25, email: 200, standard: 60, stream: 40, medium: 40,
+  campus: 60, relation: 40, subject: 200, address: 300, experience: 80, qualification: 300, message: 3990,
+};
+const clip = (row) => Object.fromEntries(Object.entries(row).map(([k, v]) => [k, typeof v === 'string' && LIMITS[k] ? v.slice(0, LIMITS[k]) : v]));
+
+async function insert(table, raw) {
+  const row = ['enquiries', 'messages', 'applications'].includes(table) ? clip(raw) : raw; // only the public forms
   if (!isLive) return demoInsert(table, row);
   // No .select(): anonymous visitors may insert but not read rows back (RLS).
-  const { error } = await supabase.from(table).insert(row);
-  if (error) throw error;
-  return row;
+  // The row gets its id here, so a retry after a dropped connection cannot save it twice.
+  const id = globalThis.crypto?.randomUUID?.();
+  const full = id ? { id, ...row } : row;
+  await withRetry(async () => { const { error } = await supabase.from(table).insert(full); if (error) throw error; }, (e) => id && e?.code === '23505');
+  return full;
 }
 
 /* ---------- Public forms ---------- */
@@ -61,9 +97,12 @@ export async function createMessage(msg) { return insert('messages', { handled: 
 export async function uploadFile(bucket, file) {
   if (!file) return null;
   if (!isLive) return file.name;
-  const path = `${Date.now()}-${file.name.replace(/[^\w.-]+/g, '_')}`;
-  const { error } = await supabase.storage.from(bucket).upload(path, file);
-  if (error) throw error;
+  // A random part keeps two parents uploading "birth.pdf" at the same moment apart.
+  const path = `${Date.now()}-${uid().slice(-8)}-${file.name.replace(/[^\w.-]+/g, '_').slice(-80)}`;
+  await withRetry(async () => {
+    const { error } = await supabase.storage.from(bucket).upload(path, file, { contentType: file.type || undefined });
+    if (error) throw error;
+  }, (e) => /exist|duplicate/i.test(e?.message || '') || String(e?.statusCode) === '409');
   return path;
 }
 
@@ -110,7 +149,7 @@ export async function deleteNews(id) {
 export async function uploadNewsImage(file) {
   if (!file) return null;
   if (!isLive) return URL.createObjectURL(file);
-  const path = `${Date.now()}-${file.name.replace(/[^w.-]+/g, '_')}`;
+  const path = `${Date.now()}-${uid().slice(-8)}-${file.name.replace(/[^\w.-]+/g, '_').slice(-80)}`;
   const { error } = await supabase.storage.from('news-images').upload(path, file, { contentType: file.type });
   if (error) throw error;
   return supabase.storage.from('news-images').getPublicUrl(path).data.publicUrl;

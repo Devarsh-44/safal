@@ -1,11 +1,13 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { createEnquiry, uploadFile } from '@/lib/store';
+import { createEnquiry, uploadFile, makeRef } from '@/lib/store';
 import { validPhone } from '@/lib/validate';
+import { shrinkPhoto } from '@/lib/shrinkPhoto';
 import { school } from '@/lib/content';
 import { useLang, pick } from '@/lib/i18n';
 import { Ink } from './Marks';
+import { useHoneypot } from './Honeypot';
 
 const STREAMS = ['Arts', 'Commerce', 'Science'];
 const DOCS = ['birth_certificate', 'marksheet', 'leaving_certificate', 'photo'];
@@ -18,6 +20,7 @@ const empty = { student_name: '', dob: '', standard: null, stream: null, medium:
  * panel reads it unchanged. The draft saves on this device; `/admissions?std=N` pre-picks a standard.
  */
 export default function ApplyWizard() {
+  const hp = useHoneypot();
   const { t, lang, branch } = useLang();
   const w = t.wizard;
   const [step, setStep] = useState(0);
@@ -25,6 +28,7 @@ export default function ApplyWizard() {
   const [f, setF] = useState(empty);
   const [files, setFiles] = useState({});
   const [fileErr, setFileErr] = useState({});
+  const [preparing, setPreparing] = useState({}); // documents being shrunk right now
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [ref, setRef] = useState(null);
@@ -73,6 +77,8 @@ export default function ApplyWizard() {
     if (!validate(3)) return;
     setStatus('sending');
     try {
+      // A filled spam trap means a bot: show success, save nothing.
+      if (hp.isBot()) { setRef(makeRef()); setStatus('done'); return; }
       const docs = {};
       for (const key of DOCS) if (files[key]) docs[key] = await uploadFile('admission-docs', files[key]);
       const { ref } = await createEnquiry({
@@ -89,8 +95,11 @@ export default function ApplyWizard() {
     }
   }
 
-  function pickFile(key, fl) {
-    if (!fl) return;
+  async function pickFile(key, picked) {
+    if (!picked) return;
+    // Phone photos are often 5–10 MB. Shrink them first, so they fit the 5 MB limit and the school's storage lasts.
+    setPreparing((x) => ({ ...x, [key]: true }));
+    const fl = await shrinkPhoto(picked).finally(() => setPreparing((x) => ({ ...x, [key]: false })));
     if (fl.size > MAX_BYTES) { setFileErr((x) => ({ ...x, [key]: true })); return; }
     setFileErr((x) => ({ ...x, [key]: false }));
     setFiles((x) => ({ ...x, [key]: fl }));
@@ -200,7 +209,7 @@ export default function ApplyWizard() {
                     <div key={key} className={'doc' + (file ? ' ok' : '')}>
                       <span className="name">
                         <b>{w.docs[key]}</b>
-                        <span>{file ? file.name : w.docHint}</span>
+                        <span>{preparing[key] ? '…' : file ? file.name : w.docHint}</span>
                         {fileErr[key] && <span className="err" role="alert">{w.tooBig}</span>}
                       </span>
                       {file ? (
@@ -240,10 +249,11 @@ export default function ApplyWizard() {
         )}
 
         {!ref && (
-          <div className="wiz-nav">
+          <div className="wiz-nav" style={{ position: 'relative' }}>
+            {hp.field}
             <button type="button" className="btn btn-line" onClick={() => go(step - 1)} style={{ visibility: step === 0 ? 'hidden' : 'visible' }}>{w.back}</button>
             {step < 3 ? (
-              <button type="button" className="btn btn-ink" onClick={next}>{w.next} →</button>
+              <button type="button" className="btn btn-ink" onClick={next} disabled={Object.values(preparing).some(Boolean)}>{w.next} →</button>
             ) : (
               <button type="button" className="btn btn-apply" onClick={submit} disabled={status === 'sending'}>{status === 'sending' ? w.submitting : w.submit}</button>
             )}

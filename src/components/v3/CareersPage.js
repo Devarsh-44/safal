@@ -10,6 +10,7 @@ import PageHero from './PageHero';
 import Sheet from './Sheet';
 import { Ink, useInView } from './Marks';
 import { Head, useReveal } from './Reveal';
+import { useHoneypot } from './Honeypot';
 
 // Open roles come from the `jobs` table, which the principal and office edit in the admin panel.
 const TINTS = ['#DDF2FC', '#DCF3E6', '#FFF1C9', '#E9E3FF', '#FDE7DA', '#FCE4EE'];
@@ -126,6 +127,7 @@ function Steps() {
  * fills it in here. The chosen CV clips onto the page. Saves to `applications`, CV to the `resumes` bucket.
  */
 function ApplyForm({ jobs, role, roleNonce }) {
+  const hp = useHoneypot();
   const { t, lang } = useLang();
   const v = t.v3.cr.form;
   const blank = { name: '', phone: '', email: '', address: '', role: '', subject: '', qualification: '', experience: '', joining_date: '', message: '' };
@@ -178,6 +180,7 @@ function ApplyForm({ jobs, role, roleNonce }) {
     if (!check(2)) return;
     setStatus('sending');
     try {
+      if (hp.isBot()) { setStatus('done'); return; } // spam trap filled: pretend, save nothing
       const resume_path = await uploadFile('resumes', cv);
       // The admin panel lists applications in English, so the role saved is always the English title.
       const roleName = (f.role !== 'other' && (jobs || []).find((j) => j.id === f.role)?.title) || 'General application';
@@ -215,7 +218,8 @@ function ApplyForm({ jobs, role, roleNonce }) {
   }
 
   return (
-    <form className="page apply-paper" onSubmit={submit} noValidate ref={top}>
+    <form className="page apply-paper" onSubmit={submit} noValidate ref={top} style={{ position: 'relative' }}>
+      {hp.field}
       <ol className="pager">
         {v.steps.map((s, i) => (
           <li key={s} className={i === step ? 'cur' : i < step ? 'done' : ''}>

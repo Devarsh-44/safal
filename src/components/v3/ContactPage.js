@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useLang } from '@/lib/i18n';
 import { school } from '@/lib/content';
 import { createMessage } from '@/lib/store';
+import { useHoneypot } from './Honeypot';
 import { validPhone } from '@/lib/validate';
 import { media } from '@/lib/media';
 import PageHero from './PageHero';
@@ -34,6 +35,7 @@ function NoteForm() {
   const [f, setF] = useState(blank);
   const [err, setErr] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | flying | done | error
+  const hp = useHoneypot();
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
   const submit = async (e) => {
@@ -47,7 +49,7 @@ function NoteForm() {
     if (Object.keys(er).length) return;
     setStatus('sending');
     try {
-      await createMessage({ name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim() || null, message: `[${TOPICS_EN[topic]}] ${f.message.trim()}` });
+      if (!hp.isBot()) await createMessage({ name: f.name.trim(), phone: f.phone.trim(), email: f.email.trim() || null, message: `[${TOPICS_EN[topic]}] ${f.message.trim()}` });
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setStatus('done'); return; }
       setStatus('flying');
       setTimeout(() => setStatus('done'), 1700);
@@ -68,7 +70,8 @@ function NoteForm() {
   return (
     <div className={'note-stage ' + status} aria-live="polite">
       {status !== 'done' && (
-        <form className="page note-paper" onSubmit={submit} noValidate>
+        <form className="page note-paper" onSubmit={submit} noValidate style={{ position: 'relative' }}>
+          {hp.field}
           <h2>{v.title}</h2>
           <div className="topics" role="group" aria-label={v.topicLabel}>
             <span>{v.topicLabel}</span>

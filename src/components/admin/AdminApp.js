@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Icon from '../Icons';
+import { shrinkPhoto } from '@/lib/shrinkPhoto';
 import { isLive, DEMO_ADMIN, signIn, signOut, getUser, getMyRole, listTable, updateRow, listNews, createNews, updateNews, deleteNews, getFileUrl, uploadNewsImage, listJobs, createJob, updateJob, deleteJob, listTestimonials, createTestimonial, updateTestimonial, deleteTestimonial, staffApi } from '@/lib/store';
 
 async function openFile(bucket, path) {
@@ -367,8 +368,9 @@ function NewsAdmin() {
     try { if (id) await updateNews(id, row); else await createNews(row); setForm(null); await load(); }
     catch (e2) { setErr(e2.message || 'Could not save.'); } finally { setBusy(false); }
   }
-  async function pickPhoto(file) {
-    if (!file) return;
+  async function pickPhoto(picked) {
+    if (!picked) return;
+    const file = await shrinkPhoto(picked); // phone photos are often over 5 MB
     if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { setErr('Use a JPG, PNG or WebP photo.'); return; }
     if (file.size > 5 * 1024 * 1024) { setErr('That photo is over 5 MB. Please use a smaller one.'); return; }
     setBusy(true); setErr('');
